@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Readiness Hub</title>
+<style>
+:root{--navy:#16314f;--gold:#c1873d;--gold-soft:#e9d6b0;--paper:#fbf8f2;--ink:#1d2733;--muted:#5d6876;--line:#e3dccd;--est:#2e7d52;--plaus:#b9821f;--hyp:#6d5a8c;--red:#a8322d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--navy)}
+.top{background:var(--navy);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.top img{height:34px}
+.top b{font:600 18px Georgia,serif;letter-spacing:.2px}
+.top nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;font-size:15px;opacity:.85}
+.top nav a:hover,.top nav a:focus-visible{opacity:1;text-decoration:underline}
+main{max-width:1120px;margin:0 auto;padding:28px 24px 64px}
+h1{font:600 30px/1.2 Georgia,serif;color:var(--navy);margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 22px}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:24px}
+.tabs button{font:600 15px system-ui,sans-serif;background:none;border:0;padding:10px 16px;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--gold)}
+.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:28px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .n{font:600 28px Georgia,serif;color:var(--navy);display:block}
+.tile .l{font-size:14px;color:var(--muted)}
+.tile.warn{border-color:var(--gold);background:#fffaf0}
+section.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:20px}
+section.card h2{font:600 20px Georgia,serif;color:var(--navy);margin:0 0 4px}
+section.card .why{color:var(--muted);font-size:15px;margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 8px}
+td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.pill.ok{background:#e6f2ea;color:var(--est)}
+.pill.soon{background:#fbf0d9;color:#8a5d10}
+.pill.over{background:#f7e1df;color:var(--red)}
+.pill.open{background:#eef0f4;color:var(--navy)}
+.pill.draft{background:#efebf5;color:var(--hyp)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.two{grid-template-columns:1fr}.top nav{margin-left:0}}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.links a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 14px;text-decoration:none;background:#fff}
+.links a b{display:block;color:var(--navy)}
+.links a span{color:var(--muted);font-size:14px}
+.links a:hover,.links a:focus-visible{border-color:var(--gold)}
+.steps{margin:0;padding-left:22px}
+.steps li{margin-bottom:8px}
+code{background:#f3efe6;padding:1px 6px;border-radius:4px;font-size:14px}
+.empty{border:1px dashed var(--gold);background:#fffaf0;border-radius:10px;padding:18px 20px}
+.bar{height:8px;background:#eee7d8;border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--gold)}
+.note{font-size:14px;color:var(--muted);margin-top:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="hub-home.html"><img src="owh-logo.png" alt="Operation Whole Health"></a>
+  <b>Readiness Hub admin</b>
+  <nav aria-label="Site"><a href="hub-home.html">Home</a><a href="hub-standard.html">Standard</a><a href="hub-research.html">Research</a><a href="hub-learn.html">Learn</a><a href="hub-editorial.html">Corrections</a></nav>
+</header>
+<main>
+  <h1>Admin dashboard</h1>
+  <p class="sub" id="today"></p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-content" aria-controls="p-content" aria-selected="true">Content desk</button>
+    <button role="tab" id="t-people" aria-controls="p-people" aria-selected="false">People &amp; activity</button>
+  </div>
+
+  <div id="p-content" role="tabpanel" aria-labelledby="t-content">
+    <div class="glance" id="glance"></div>
+
+    <section class="card">
+      <h2>Due for a recheck</h2>
+      <p class="why">Facts on the site that go out of date. Each one shows when it was last checked and when it is due again.</p>
+      <table><thead><tr><th>What</th><th>Where</th><th>Last checked</th><th>Status</th></tr></thead><tbody id="recheck"></tbody></table>
+    </section>
+
+    <section class="card">
+      <h2>Research awaiting review</h2>
+      <p class="why">Studies added to the library but not yet graded. Grading one means changing its <code>g</code> and <code>status</code> in <code>research-data.js</code>.</p>
+      <table><thead><tr><th>Finding</th><th>Source</th><th>Added</th></tr></thead><tbody id="queue"></tbody></table>
+    </section>
+
+    <div class="two">
+      <section class="card">
+        <h2>Standards seats</h2>
+        <p class="why">Read live from the Standard page.</p>
+        <table><tbody id="seats"></tbody></table>
+      </section>
+      <section class="card">
+        <h2>Latest corrections</h2>
+        <p class="why">Read live from the public corrections log.</p>
+        <table><tbody id="corr"></tbody></table>
+        <p class="note"><a href="hub-editorial.html#corrections">Open the full log</a></p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Courses</h2>
+      <p class="why">Lessons, reading time and quiz questions per course, from <code>courses-data.js</code>.</p>
+      <table><thead><tr><th>Course</th><th>Group</th><th>Lessons</th><th>Minutes</th><th>Quiz questions</th><th>Sources</th></tr></thead><tbody id="courses"></tbody></table>
+    </section>
+
+    <section class="card">
+      <h2>Outside tools</h2>
+      <p class="why">Where the numbers this site can't see live.</p>
+      <div class="links">
+        <a href="https://www.zeffy.com" target="_blank" rel="noopener"><b>Zeffy</b><span>Donations and donors. Gifts finish inside Zeffy's form, so only Zeffy's reports show them.</span></a>
+        <a href="https://vercel.com/dashboard" target="_blank" rel="noopener"><b>Vercel</b><span>Deploys, and visitor analytics if turned on.</span></a>
+        <a href="https://github.com/theMedicmike/readiness-hub" target="_blank" rel="noopener"><b>GitHub</b><span>Every change to the site, by date.</span></a>
+        <a href="https://supabase.com/dashboard" target="_blank" rel="noopener"><b>Supabase</b><span>The accounts database, once it is connected.</span></a>
+      </div>
+    </section>
+  </div>
+
+  <div id="p-people" role="tabpanel" aria-labelledby="t-people" hidden>
+    <div id="people-off" class="empty" hidden>
+      <h2 style="font:600 20px Georgia,serif;color:var(--navy);margin:0 0 6px">Accounts are not connected yet</h2>
+      <p style="margin:0 0 12px">Right now the hub keeps each visitor's progress on their own device, so there is nothing for this view to count. It switches on in five steps:</p>
+      <ol class="steps">
+        <li>Create a Supabase project for Operation Whole Health.</li>
+        <li>In its SQL editor, run <code>supabase-schema.sql</code> (accounts, progress, saved studies).</li>
+        <li>Then run <code>supabase-admin.sql</code> (the admin list and the totals this page reads).</li>
+        <li>Sign in once on the hub, then add your account to the admin list (the last lines of <code>supabase-admin.sql</code> show how).</li>
+        <li>Paste the project URL and public key into <code>owh-config.js</code> and push.</li>
+      </ol>
+      <p class="note">This view shows totals only: counts by week, by course and by study. It never lists names or email addresses.</p>
+    </div>
+    <div id="people-signin" class="empty" hidden>
+      <p style="margin:0">Sign in with an admin account to see totals. <a href="login.html?next=admin.html">Sign in</a></p>
+    </div>
+    <div id="people-err" class="empty" hidden></div>
+    <div id="people-on" hidden>
+      <div class="glance" id="pglance"></div>
+      <div class="two">
+        <section class="card"><h2>Sign-ups by week</h2><p class="why">Last 12 weeks.</p><table><tbody id="pweeks"></tbody></table></section>
+        <section class="card"><h2>Lessons passed by course</h2><p class="why">Courses that sync to accounts.</p><table><tbody id="pcourses"></tbody></table></section>
+      </div>
+      <div class="two">
+        <section class="card"><h2>Most-saved studies</h2><table><tbody id="pstudies"></tbody></table></section>
+        <section class="card"><h2>Activity, last 7 days</h2><table><tbody id="pact"></tbody></table></section>
+      </div>
+      <p class="note">The 14 short courses keep progress on each visitor's device only; they are not counted here yet.</p>
+    </div>
+  </div>
+</main>
+
+<script src="owh-config.js"></script>
+<script src="research-data.js"></script>
+<script src="courses-data.js"></script>
+<script>
+(function(){
+  var TODAY = new Date();
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function fmt(d){return d.toLocaleDateString("en-US",{day:"numeric",month:"short",year:"numeric"});}
+  function days(a,b){return Math.round((b-a)/864e5);}
+  document.getElementById("today").textContent = "As of " + fmt(TODAY) + ". This page is not linked from the site and is hidden from search engines. It shows only what is already public, plus account totals once those are connected.";
+
+  /* Tabs */
+  var tabs=[["t-content","p-content"],["t-people","p-people"]];
+  tabs.forEach(function(t){document.getElementById(t[0]).addEventListener("click",function(){
+    tabs.forEach(function(u){var on=u[0]===t[0];document.getElementById(u[0]).setAttribute("aria-selected",on);document.getElementById(u[1]).hidden=!on;});
+    if(t[0]==="t-people") loadPeople();
+  });});
+
+  /* Recheck list: edit lastChecked when a fact is rechecked */
+  var RECHECK=[
+    {what:"Where each medicine stands with the FDA",where:"hub-studies.html",label:"Studies",last:"2026-12-09",every:90},
+    {what:"Legal status lines on each medicine",where:"hub-medicines.html",label:"Medicines",last:"2026-12-09",every:90},
+    {what:"What's legal in each state",where:"hub-directory.html",label:"Directory",last:"2026-12-09",every:90},
+    {what:"Legal status and safety lines on topic hubs",where:"hub-topic.html",label:"Topic hubs",last:"2026-12-09",every:90},
+    {what:"\"Why now\" section (FDA, VA, states)",where:"hub-white-paper.html#s3",label:"White paper",last:"2026-12-09",every:90},
+    {what:"VA/DoD PTSD guideline positions in the annexes",where:"hub-standard.html",label:"Standard",last:"2026-12-09",every:365},
+    {what:"Crisis Line and Poison Help numbers",where:"hub-standard.html",label:"Every page",last:"2026-12-09",every:180},
+    {what:"Medicine-mixing warnings and their sources",where:"hub-medicines.html",label:"Medicines",last:"2026-12-09",every:180}
+  ];
+  var due=0;
+  document.getElementById("recheck").innerHTML = RECHECK.map(function(r){
+    var last=new Date(r.last+"T12:00:00"), next=new Date(last.getTime()+r.every*864e5), left=days(TODAY,next), cls, txt;
+    if(left<0){cls="over";txt="Overdue "+(-left)+" days";due++;} else if(left<=21){cls="soon";txt="Due in "+left+" days";due++;} else {cls="ok";txt="Next by "+fmt(next);}
+    return "<tr><td>"+esc(r.what)+"</td><td><a href=\""+esc(r.where)+"\">"+esc(r.label)+"</a></td><td>"+fmt(last)+"</td><td><span class=\"pill "+cls+"\">"+txt+"</span></td></tr>";
+  }).join("");
+
+  /* Research */
+  var R=window.RESEARCH_DATA||[], n={est:0,plaus:0,hyp:0,draft:0};
+  R.forEach(function(x){var g=x.status==="draft"?"draft":x.g; if(n[g]!=null) n[g]++;});
+  var Q=R.filter(function(x){return x.status==="draft";});
+  document.getElementById("queue").innerHTML = Q.length ? Q.map(function(x){
+    var link = x.doi ? "<a href=\""+esc(/^https?:/.test(x.doi)?x.doi:"https://doi.org/"+x.doi)+"\" target=\"_blank\" rel=\"noopener\">"+esc(x.cite||"Source")+"</a>" : esc(x.cite||"");
+    return "<tr><td>"+esc((x.t||"").slice(0,170))+((x.t||"").length>170?"…":"")+"</td><td>"+link+"</td><td>"+esc(x.added||"")+"</td></tr>";
+  }).join("") : "<tr><td colspan=\"3\">Nothing waiting. Every finding is graded.</td></tr>";
+
+  /* Courses */
+  var CD=(window.COURSE_DATA||{}), C=CD.courses||{}, order=[].concat((CD.order||{}).medicines||[],(CD.order||{}).foundations||[]);
+  Object.keys(C).forEach(function(k){if(order.indexOf(k)<0) order.push(k);});
+  var tl=0,tm=0,tq=0;
+  document.getElementById("courses").innerHTML = order.filter(function(k){return C[k];}).map(function(k){
+    var c=C[k], L=c.lessons||[], m=L.reduce(function(a,l){return a+(l.min||0);},0), q=L.reduce(function(a,l){return a+((l.q||[]).length);},0), s=L.reduce(function(a,l){return a+((l.src||[]).length);},0);
+    tl+=L.length; tm+=m; tq+=q;
+    return "<tr><td><a href=\"course.html?c="+encodeURIComponent(k)+"&l=1\">"+esc(c.name||k)+"</a></td><td>"+esc(c.group||"")+"</td><td>"+L.length+"</td><td>"+m+"</td><td>"+q+"</td><td>"+s+"</td></tr>";
+  }).join("");
+
+  /* At a glance (seats + sign-off filled in after fetch) */
+  function tile(nm,l,warn){return "<div class=\"tile"+(warn?" warn":"")+"\"><span class=\"n\">"+nm+"</span><span class=\"l\">"+l+"</span></div>";}
+  function renderGlance(seatsFilled,seatsTotal,signoff,glossary){
+    document.getElementById("glance").innerHTML =
+      tile(R.length,"research findings ("+n.est+" Established, "+n.plaus+" Promising, "+n.hyp+" Hypothesis)") +
+      tile(Q.length,"awaiting review",Q.length>0) +
+      tile(due,"facts due for a recheck",due>0) +
+      tile(seatsTotal==null?"…":seatsFilled+" of "+seatsTotal,"standards seats filled",seatsFilled===0) +
+      tile(signoff==null?"…":signoff,"lines on the Standard awaiting sign-off",signoff>0) +
+      tile(order.filter(function(k){return C[k];}).length+" / "+tl,"courses / lessons ("+tq+" quiz questions)") +
+      tile(glossary==null?"…":glossary,"plain-word definitions");
+  }
+  renderGlance(null,null,null,null);
+
+  function get(u){return fetch(u+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).catch(function(){return "";});}
+  Promise.all([get("hub-standard.html"),get("hub-editorial.html"),get("glossary.js")]).then(function(res){
+    var std=res[0], ed=res[1], gl=res[2];
+    var seats=[], re=/<div class="seat"><b>([^<]*)<\/b><span>([^<]*)<\/span><\/div>/g, m;
+    while((m=re.exec(std))) seats.push({name:m[1],status:m[2]});
+    var filled=seats.filter(function(s){return !/^Open/i.test(s.status);}).length;
+    document.getElementById("seats").innerHTML = seats.length ? seats.map(function(s){
+      var open=/^Open/i.test(s.status);
+      return "<tr><td>"+esc(s.name)+"</td><td><span class=\"pill "+(open?"open":"ok")+"\">"+(open?"Open":"Filled")+"</span></td></tr>";
+    }).join("") : "<tr><td>Could not read the seat list from the Standard page.</td></tr>";
+    var signoff=(std.match(/Sign-off pending/g)||[]).length;
+    var rows=[], rr=/<tr><td>([^<]*\d{4})<\/td><td>([^<]*)<\/td><td>([\s\S]*?)<\/td><\/tr>/g;
+    while((m=rr.exec(ed))) rows.push({d:m[1],p:m[2],t:m[3].replace(/<[^>]+>/g,"")});
+    document.getElementById("corr").innerHTML = rows.length ? rows.slice(-5).reverse().map(function(r){
+      return "<tr><td style=\"white-space:nowrap\">"+esc(r.d)+"</td><td><b>"+esc(r.p)+"</b><br>"+esc(r.t.slice(0,140))+(r.t.length>140?"…":"")+"</td></tr>";
+    }).join("") + "<tr><td colspan=\"2\" class=\"note\">"+rows.length+" corrections logged in all.</td></tr>" : "<tr><td>Could not read the corrections log.</td></tr>";
+    var gcount=(gl.match(/^\s*\["[^"]+",\//gm)||[]).length;
+    renderGlance(filled,seats.length,signoff,gcount||null);
+  });
+
+  /* People & activity: totals only, via the admin_summary() database function */
+  var peopleLoaded=false;
+  function show(id){["people-off","people-signin","people-err","people-on"].forEach(function(x){document.getElementById(x).hidden=(x!==id);});}
+  function loadPeople(){
+    if(peopleLoaded) return; peopleLoaded=true;
+    var CFG=window.OWH_CONFIG||{};
+    if(!(CFG.supabaseUrl&&CFG.supabaseAnonKey)){show("people-off");return;}
+    var s=document.createElement("script"); s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+    s.onload=function(){
+      var sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true}});
+      sb.auth.getSession().then(function(r){
+        if(!(r.data&&r.data.session)){show("people-signin");return;}
+        return sb.rpc("admin_summary").then(function(res){
+          if(res.error){var e=document.getElementById("people-err");e.textContent=/not an admin/i.test(res.error.message)?"This account is not on the admin list.":"Could not load totals: "+res.error.message;show("people-err");return;}
+          renderPeople(res.data||{});show("people-on");
+        });
+      });
+    };
+    s.onerror=function(){var e=document.getElementById("people-err");e.textContent="Could not load the database library. Check the connection and reload.";show("people-err");};
+    document.head.appendChild(s);
+  }
+  function rowsBar(list,labelKey,countKey,link){
+    var max=list.reduce(function(a,x){return Math.max(a,x[countKey]||0);},0)||1;
+    return list.length ? list.map(function(x){
+      var lab=esc(x[labelKey]); if(link) lab=link(x,lab);
+      return "<tr><td>"+lab+"<div class=\"bar\"><i style=\"width:"+Math.round(100*(x[countKey]||0)/max)+"%\"></i></div></td><td style=\"text-align:right\">"+(x[countKey]||0)+"</td></tr>";
+    }).join("") : "<tr><td>None yet.</td></tr>";
+  }
+  function renderPeople(d){
+    document.getElementById("pglance").innerHTML =
+      tile(d.accounts||0,"accounts") + tile(d.signups_7d||0,"new in the last 7 days") + tile(d.signups_30d||0,"new in the last 30 days") +
+      tile(d.learners||0,"accounts that started a course") + tile(d.saved_studies||0,"studies saved");
+    document.getElementById("pweeks").innerHTML = rowsBar(d.weeks||[],"week","count");
+    document.getElementById("pcourses").innerHTML = rowsBar(d.courses||[],"course","passed");
+    document.getElementById("pstudies").innerHTML = rowsBar(d.top_studies||[],"title","count",function(x,lab){return "<a href=\"https://clinicaltrials.gov/study/"+encodeURIComponent(x.nct_id)+"\" target=\"_blank\" rel=\"noopener\">"+(lab||esc(x.nct_id))+"</a>";});
+    document.getElementById("pact").innerHTML = rowsBar(d.activity_7d||[],"type","count");
+  }
+})();
+</script>
+</body>
+</html>
