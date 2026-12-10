@@ -74,7 +74,81 @@
   @keyframes sp{to{transform:rotate(360deg)}}
   .box{background:#f4f0e6;border:1px solid var(--gold-soft);border-radius:10px;padding:14px 16px;font-size:14px;margin:14px 0}
   .foot{background:var(--navy);color:#cdddec;padding:26px 44px;font-size:13px;line-height:1.7}.foot b{color:#fff}
-  @media(max-width:820px){.hero h1{font-size:28px}.sec,.controls,.statusbar,.results,.foot{padding-left:20px;padding-right:20px}}
+  .basics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+  .basics>div{background:#faf8f1;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .basics h3{font-size:15px;margin:0 0 4px}.basics p{margin:0;font-size:13.5px;color:#33424f;line-height:1.5}
+  @media(max-width:820px){.basics{grid-template-columns:1fr}}
+  .vtag{font-size:11px;font-weight:700;color:#fff;background:var(--navy);padding:1px 8px;border-radius:20px}
+  .elig{font-size:13px;color:#33424f;margin:3px 0}.elig b{color:var(--navy)}
+  .note{font-size:12.5px;color:#5a3a0e;background:#fbf3e2;border:1px solid var(--gold-soft);border-radius:8px;padding:5px 10px;margin:6px 0 0;display:inline-block}
+  .note.stale{color:#7c2420;background:#fdf3f0;border-color:#efc9c2}
+  .more{margin-top:8px}
+  .more summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--navy2);list-style:none;display:inline-block}
+  .more summary::-webkit-details-marker{display:none}
+  .more summary::before{content:"+ ";color:var(--gold)}.more[open] summary::before{content:"\2212  "}
+  .more summary:focus-visible,.linkbtn:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .morein{margin-top:8px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:9px;font-size:13.5px}
+  .morein h4{font-size:14px;margin:10px 0 4px}.morein h4:first-child{margin-top:0}
+  .morein p{margin:0 0 6px}.morein ol{margin:4px 0 6px 18px;padding:0}.morein li{margin:2px 0}
+  .from{font-size:11.5px;color:var(--muted)}
+  .mailbtn{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:#fff;background:var(--navy2);padding:6px 12px;border-radius:8px}
+  .mailbtn:hover{color:#fff;background:var(--navy)}
+  .linkbtn{background:none;border:0;padding:0;color:var(--navy2);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+  .vnote{font-size:12.5px;color:var(--muted)}
+  .savedbar{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 44px;background:#16314f;color:#e9d6b0;font-size:13.5px}
+  .savedbar.on{display:flex}.savedbar b{color:#fff}
+  .savedbar button{background:var(--gold);color:#16314f;border:0;font-weight:800;font-size:13px;padding:7px 13px;border-radius:8px;cursor:pointer}
+  .fin{border:1px solid var(--line);border-left:4px solid var(--navy2);border-radius:11px;padding:13px 16px;margin-bottom:11px;background:#fcfbf7}
+  .fin .stitle{font-family:Georgia,serif;font-size:16px;color:var(--navy);font-weight:700;line-height:1.25;margin-bottom:6px}
+  button.chip{font-family:inherit;line-height:inherit}
+  .rbtn.alt{background:#fff;color:var(--navy)}.rbtn.alt[aria-pressed="true"]{background:var(--navy);color:#fff}
+  .fitrow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-size:14px;font-weight:600;color:#33424f}
+  .fitrow input[type=number]{width:80px;margin-left:6px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:14px}
+  .fitrow select{margin-left:6px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:14px;background:#fff}
+  .fitmeds{margin-top:12px}
+  .takes{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+  .take{font:inherit;font-size:12.5px;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--gold-soft);padding:5px 11px;border-radius:20px;cursor:pointer}
+  .take[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .take:focus-visible,.rbtn:focus-visible,.cmpck input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .fittag{font-size:11px;font-weight:700;color:#1b3a29;background:#eef6f0;border:1px solid #cfe6d8;padding:1px 8px;border-radius:20px}
+  .note.out{color:#33424f;background:#f2f2ef;border-color:#dcdcd6}
+  .note.mix{display:block;color:#7c2420;background:#fdf3f0;border-color:#efc9c2}
+  .note.mix.caution,.note.mix.blunt,.note.mix.low{color:#5a3a0e;background:#fbf3e2;border-color:var(--gold-soft)}
+  .dist{font-size:13px;color:var(--navy2);font-weight:700;margin:3px 0}
+  .hometag{font-size:11px;font-weight:700;color:#5a3a0e;background:#f4e4c6;border:1px solid var(--gold-soft);padding:1px 8px;border-radius:20px}
+  .homebox{margin:16px 44px 0;padding:12px 16px;background:#f4f0e6;border:1px solid var(--gold-soft);border-radius:10px;font-size:14px}
+  .cmpck{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--navy2);cursor:pointer}
+  .cmptray{display:none;position:sticky;bottom:0;z-index:25;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 44px;background:#fbf9f3;border-top:2px solid var(--gold);font-size:14px;font-weight:600;color:var(--navy)}
+  .cmptray.on{display:flex}
+  .cmptray #cmpOpen{background:var(--navy);color:#fff;border:0;font-weight:800;font-size:13px;padding:8px 14px;border-radius:8px;cursor:pointer}
+  #cmpDlg{max-width:1000px;width:calc(100% - 32px);border:1px solid var(--line);border-radius:12px;padding:0;box-shadow:0 20px 60px rgba(20,40,70,.25)}
+  #cmpDlg::backdrop{background:rgba(15,41,66,.45)}
+  .dlghd{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
+  .dlghd h2{margin:0;font-size:20px}
+  #cmpBody{padding:12px 20px 20px;overflow-x:auto}
+  .cmpt{width:100%;border-collapse:collapse;font-size:13.5px}
+  .cmpt th,.cmpt td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  .cmpt th{color:var(--muted);font-weight:700;width:150px;font-size:12.5px}
+  .cmpt thead td{font-family:Georgia,serif;font-weight:700;color:var(--navy);font-size:14.5px}
+  .papers{margin:6px 0 0;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:9px;font-size:13px}
+  .papers b{color:var(--navy)}.papers ul{margin:4px 0 0 16px;padding:0}.papers li{margin:3px 0}
+  .graded{font-size:11px;font-weight:800;padding:1px 7px;border-radius:20px;color:#fff;margin-left:4px}
+  .graded.est{background:var(--est)}.graded.plaus{background:var(--plaus)}.graded.draft{background:var(--hyp)}
+  .fdal{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+  .fdal li{font-size:13.5px;color:#33424f;border-left:3px solid var(--gold-soft);padding:2px 0 2px 10px}
+  .fdal b{color:var(--navy)}
+  @media(max-width:820px){.fdal{grid-template-columns:1fr}.homebox{margin-left:20px;margin-right:20px}.cmptray{padding-left:20px;padding-right:20px}}
+  .fintabs{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+  #packet{display:none}
+  @media print{
+    body{background:#fff}.wrap{display:none!important}#glossTip{display:none!important}
+    #packet{display:block;font-family:Georgia,serif;color:#000;font-size:12pt;line-height:1.45}
+    #packet h1{font-size:18pt;margin:0 0 4pt}#packet h2{font-size:13pt;margin:14pt 0 4pt;border-bottom:1px solid #999}
+    #packet .ps{break-inside:avoid;margin:0 0 10pt}#packet .ln{border-bottom:1px solid #999;height:18pt}
+    #packet .pf{margin-top:16pt;font-size:9.5pt;color:#333}
+  }
+  @media(max-width:820px){.hero h1{font-size:28px}.sec,.controls,.statusbar,.results,.foot,.savedbar{padding-left:20px;padding-right:20px}}
+  @media(prefers-reduced-motion:reduce){.dot.live,.spin{animation:none}}
 </style><script src="owh-config.js"></script><script src="owh-app.js"></script><style data-navfix>nav{max-width:100%;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}</style>
 </head>
 <body><div class="wrap">
@@ -86,17 +160,60 @@
   <header class="hero">
     <div class="kick">Operation Whole Health · Ongoing Studies</div>
     <h1>Find a study you can join</h1>
-    <p>A live, searchable directory of clinical trials now recruiting (and opening soon) worldwide — psilocybin, MDMA, ketamine, ibogaine, LSD, DMT/ayahuasca — for PTSD, depression, substance use, pain, anxiety and end-of-life distress. U.S. sites are shown first. Pulled straight from the U.S. government registry and refreshed automatically.</p>
+    <p>A live, searchable directory of clinical trials now recruiting (and opening soon) worldwide — psilocybin, MDMA, ketamine, ibogaine, LSD, DMT/ayahuasca — for PTSD, depression, substance use, pain, anxiety and end-of-life distress. Studies for veterans are shown first, then U.S. sites. Pulled straight from the U.S. government registry and refreshed automatically.</p>
   </header>
 
   <section class="sec">
     <div class="warn"><b>Read this first.</b> These are <b>research studies</b>, not treatment you can buy on demand. A listing here is <b>information, not a recommendation or endorsement</b>. Several involve <b>Schedule I substances given only inside a controlled, monitored trial</b> — never on your own. Whether you qualify, and whether it's safe for you, is decided by <b>the study team and your own doctor</b>. Some medicines show few or no trials because they are studied mostly outside the U.S. — and <b>ibogaine has almost no registered trials anywhere</b>, because most of it happens in unregulated overseas clinics we don't list. Data comes from <b>ClinicalTrials.gov</b>; always confirm details on the official study page. In crisis? Veterans Crisis Line: dial <b>988</b>, then press <b>1</b>.</div>
   </section>
 
+  <section class="sec" id="basics">
+    <h2>Before you join a study: what it really means</h2>
+    <div class="basics">
+      <div><h3>It is research, not treatment</h3><p>A study exists to find out whether something works and is safe. You may benefit, or you may not.</p></div>
+      <div><h3>You might get a placebo</h3><p>Many studies put people into groups by chance, and one group may get a look-alike with no active drug. You will be told before you join if a placebo is used.</p></div>
+      <div><h3>What the phases mean</h3><p>Phase 1 tests safety in a small group (about 20–80 people). Phase 2 tests whether it works in more people (about 100–300). Phase 3 confirms it in large groups (about 1,000–3,000). Many psychedelic studies are smaller than these.</p></div>
+      <div><h3>You can leave at any time</h3><p>Taking part is voluntary. In VA research, you can change your mind at any time without affecting your VA health care or benefits.</p></div>
+      <div><h3>Ask about cost and travel</h3><p>Ask whether you would pay for any tests or the study drug, what your insurance covers, and whether travel or child-care costs are involved.</p></div>
+      <div><h3>Bring someone with you</h3><p>A family member or friend can help you ask questions and write down the answers. Each study below has a list of questions to ask.</p></div>
+    </div>
+    <p class="from" style="margin:10px 0 0">Sources: <a href="https://www.nih.gov/health-information/nih-clinical-research-trials-you/basics" target="_blank" rel="noopener">NIH, Clinical Research Trials and You: The Basics ↗</a> · <a href="https://www.research.va.gov/for_veterans/" target="_blank" rel="noopener">VA Office of Research &amp; Development, Joining a Research Study ↗</a>. The VA also keeps its own <a href="https://www.research.va.gov/for_veterans/find_studies.cfm" target="_blank" rel="noopener">guide to finding VA-sponsored studies near you ↗</a>.</p>
+  </section>
+
+  <section class="sec" id="fda">
+    <h2>Where each medicine stands with the FDA</h2>
+    <p style="margin:0;font-size:14.5px">As of December 9, 2026. Only esketamine is FDA-approved for a mental-health condition. Even if the FDA approves a Schedule I medicine, the DEA must reschedule it before a doctor can prescribe it.</p>
+    <ul class="fdal">
+      <li><b>Esketamine (Spravato):</b> FDA-approved for treatment-resistant depression and for depression with suicidal thoughts. Given only at certified clinics, with at least two hours of monitoring. <a class="from" href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211243s019lbl.pdf" target="_blank" rel="noopener">FDA label ↗</a></li>
+      <li><b>Ketamine:</b> FDA-approved as an anesthetic. No ketamine product is approved for depression or PTSD; clinics that offer it for those use it off-label. Schedule III. <a class="from" href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/016812s057lbl.pdf" target="_blank" rel="noopener">FDA label ↗</a></li>
+      <li><b>MDMA:</b> Not approved. In August 2024 the FDA asked for more research before it would approve it for PTSD. A refiling was reported in August 2026; no FDA decision has been announced. Schedule I. <a class="from" href="https://maps.org/2026/08/10/maps-responds-to-report-of-progress-for-mdma-assisted-therapy-for-ptsd-with-fda/" target="_blank" rel="noopener">MAPS statement ↗</a></li>
+      <li><b>Psilocybin:</b> Not approved. In April 2026 the FDA gave priority vouchers to two psilocybin depression programs. Compass Pathways says it finished filing for approval for treatment-resistant depression on November 9, 2026. Schedule I. <a class="from" href="https://www.fda.gov/news-events/press-announcements/fda-accelerates-action-treatments-serious-mental-illness-following-executive-order" target="_blank" rel="noopener">FDA ↗</a> <a class="from" href="https://www.biospace.com/press-releases/compass-pathways-completes-comp360-psilocybin-new-drug-application-to-u-s-fda-for-treatment-resistant-depression" target="_blank" rel="noopener">Compass ↗</a></li>
+      <li><b>LSD:</b> Not approved. Its developer, Definium Therapeutics, reports two positive phase 3 trials for generalized anxiety and plans to file for approval in the first half of 2027. Schedule I. <a class="from" href="https://www.biospace.com/press-releases/definium-therapeutics-reports-third-quarter-2026-financial-results-and-recent-highlights" target="_blank" rel="noopener">Company report ↗</a></li>
+      <li><b>Ibogaine:</b> Not approved. In April 2026 the FDA allowed the first U.S. study of noribogaine, a substance made from ibogaine, for alcohol use disorder. The FDA says that is not an approval. Schedule I. <a class="from" href="https://www.fda.gov/news-events/press-announcements/fda-accelerates-action-treatments-serious-mental-illness-following-executive-order" target="_blank" rel="noopener">FDA ↗</a></li>
+      <li><b>DMT and 5-MeO-DMT:</b> Not approved for any condition. Both are Schedule I. Current studies are listed below. <a class="from" href="https://www.law.cornell.edu/cfr/text/21/1308.11" target="_blank" rel="noopener">Federal schedule list ↗</a></li>
+    </ul>
+  </section>
+
+  <section class="sec" id="fit">
+    <h2>Could I qualify? A private check</h2>
+    <p style="margin:0 0 10px;font-size:14.5px">Tell us your age, and the list can mark the studies whose posted age and sex rules fit you. Tell us what you take now, and each study will show any mixing risk we have documented for its medicine.</p>
+    <div class="fitrow">
+      <label>Your age <input type="number" id="fitAge" min="18" max="110" inputmode="numeric" autocomplete="off"></label>
+      <label>Sex <select id="fitSex"><option value="">Prefer not to say</option><option value="FEMALE">Female</option><option value="MALE">Male</option></select></label>
+      <label class="toggle"><input type="checkbox" id="fitOnly"> Only show studies that fit</label>
+      <button type="button" class="linkbtn" id="fitClear">Clear my answers</button>
+    </div>
+    <div class="fitmeds"><span class="chiplabel">Medicines I take now</span><div class="takes" id="fitTakes"></div></div>
+    <p class="from" style="margin:8px 0 0">Your answers stay in this browser. Nothing is sent to us or to any study team. This check only uses the age and sex rules each study posts; every study has more rules on its own page. Your medicine picks are shared with the <a href="hub-medicines.html#mix">“Does it mix?” checker</a> on the Medicines page.</p>
+  </section>
+
   <div class="controls">
     <div class="searchrow">
       <input id="q" class="search" type="search" placeholder="Search title, condition, sponsor, city, state or country…" aria-label="Search studies">
+      <label class="toggle"><input type="checkbox" id="vetonly"> <span id="vetlabel">Veteran-focused only</span></label>
       <label class="toggle"><input type="checkbox" id="usonly"> U.S. sites only</label>
+      <label class="toggle"><input type="checkbox" id="homeonly"> <span id="homelabel">Join from home</span></label>
+      <button type="button" id="nearBtn" class="rbtn alt" aria-pressed="false">Sort by nearest to me</button>
       <button id="refresh" class="rbtn">↻ Refresh</button>
     </div>
     <div class="chips" id="modchips"><span class="chiplabel">Medicine</span></div>
@@ -108,7 +225,22 @@
     <span class="src" id="src"><span class="dot" id="dot"></span><span id="srctext">Connecting to the live feed…</span></span>
   </div>
 
+  <div class="savedbar" id="savedbar" aria-live="polite"><span id="savedtext"></span><button type="button" id="printSaved">Print my saved studies for my doctor</button></div>
+
+  <div class="homebox" id="takesbox" hidden></div>
+  <div class="homebox" id="homebox" hidden><b>Starting from home.</b> These studies mention remote, online or at-home parts. Ask each study team which visits, if any, must be in person. You can also start today with the free online <a href="hub-learn.html">readiness courses</a>: a Patient track, a Caregiver track for family, and a Provider track. They take no travel and no appointment.</div>
   <div class="results" id="results"></div>
+
+  <div class="cmptray" id="cmptray" aria-live="polite"><span id="cmptext"></span><button type="button" id="cmpOpen">Compare side by side</button><button type="button" class="linkbtn" id="cmpClear">Clear</button></div>
+  <dialog id="cmpDlg" aria-labelledby="cmpTitle"><div class="dlghd"><h2 id="cmpTitle">Studies side by side</h2><button type="button" class="rbtn" id="cmpClose">Close</button></div><div id="cmpBody"></div></dialog>
+
+  <section class="sec" id="finished">
+    <h2>Finished studies: what they found</h2>
+    <p style="margin:0 0 4px;font-size:14.5px">Studies that have ended and posted their results to ClinicalTrials.gov, newest first. Studies that focus on veterans are listed first.</p>
+    <p class="vnote" style="margin:0">These are the study teams' own posted numbers, shown as they are. We have not graded them. For graded findings, see the <a href="hub-research.html">Research library</a>. A posted result is one study, not proof that a treatment works.</p>
+    <div class="fintabs" id="fintabs"></div>
+    <div id="finlist"><div class="empty">Scroll here to load finished studies from ClinicalTrials.gov.</div></div>
+  </section>
 
   <section class="sec">
     <div class="box"><b>Before you reach out to a study:</b> walk through the free <a href="hub-learn.html">readiness education</a> and the <a href="Readiness Standard - Protocol v1 (Universal) DRAFT v0.1.html">screening checklist</a>, and bring your medications and heart history to the conversation. Looking for treatment programs, training, or integration providers instead of trials? See the <a href="hub-directory.html">Directory &amp; Map</a>.</div>
@@ -119,7 +251,10 @@
     <p>Substances referenced carry serious risks and are lawful only within an authorized study; all eligibility and clinical decisions belong to the study team and your treating clinician. In crisis? Veterans Crisis Line: dial <b>988</b>, then press <b>1</b>.</p>
   </div>
 </div>
-
+<div id="packet"></div>
+<script src="glossary.js"></script>
+<script src="interactions-data.js"></script>
+<script src="research-data.js"></script>
 <script>
 OWH.ready.then(function(){
   "use strict";
@@ -127,7 +262,7 @@ OWH.ready.then(function(){
   var SNAPSHOT_DATE = "2026-07-07";
   var API = "https://clinicaltrials.gov/api/v2/studies";
   var STATUSES = "RECRUITING,NOT_YET_RECRUITING,ENROLLING_BY_INVITATION";
-  var FIELDS = "NCTId,BriefTitle,OverallStatus,Phase,StudyType,Condition,InterventionName,LeadSponsorName,EnrollmentCount,LastUpdatePostDate,LocationCity,LocationState,LocationCountry,CentralContactName,CentralContactEMail,CentralContactPhone";
+  var FIELDS = "NCTId,BriefTitle,OverallStatus,Phase,StudyType,Condition,InterventionName,LeadSponsorName,EnrollmentCount,LastUpdatePostDate,LocationCity,LocationState,LocationCountry,LocationFacility,LocationGeoPoint,CentralContactName,CentralContactEMail,CentralContactPhone,MinimumAge,MaximumAge,Sex,HealthyVolunteers,BriefSummary,DesignAllocation,DesignMasking";
   var INTR_OR = "psilocybin OR MDMA OR ketamine OR esketamine OR ibogaine OR LSD OR lysergic OR DMT OR ayahuasca OR 5-MeO-DMT OR mescaline";
   var PS_KEYS = ["psilocybin","psilocyn","cubensis","mdma","ketamine","esketamine","spravato","ibogaine","iboga","noribogaine","lsd","lysergic","dmt","ayahuasca","5-meo","mescaline","psychedelic"];
 
@@ -151,12 +286,125 @@ OWH.ready.then(function(){
     {key:"eol", label:"Cancer / end-of-life", re:/cancer|palliative|end.?of.?life|neoplasm|oncolog|terminal/i, q:"cancer"}
   ];
 
-  var state = {data: SNAPSHOT.slice(), source:"snapshot", q:"", mod:"all", cond:"all", usonly:false, loading:false};
+  var state = {data: SNAPSHOT.slice(), source:"snapshot", q:"", mod:"all", cond:"all", usonly:false, vetonly:false, showSurg:false, homeonly:false, fitonly:false, near:null, loading:false};
 
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
   function phaseLabel(p){ if(!p) return ""; return p.replace(/PHASE/g,"Phase ").replace(/EARLY_/,"Early ").replace(/NA/,"").replace(/_/g," ").replace(/\//," / ").trim(); }
   function isPsy(s){ var hay=((s.intr||[]).join(" ")+" "+(s.title||"")).toLowerCase(); for(var i=0;i<PS_KEYS.length;i++){ if(hay.indexOf(PS_KEYS[i])>=0) return true;} return false; }
   function isPsychIntr(n){ n=(n||"").toLowerCase(); for(var i=0;i<PS_KEYS.length;i++){ if(n.indexOf(PS_KEYS[i])>=0) return true;} return false; }
+
+  function GL(s){ return window.glossify ? window.glossify(s) : esc(s); }
+
+  // ---- who a study is for ----
+  var VET_TEXT = /\bveterans?\b|\bmilitary\b|service ?members?|armed forces|active.?duty|warfighters?|\bsoldiers?\b|special operations/i;
+  var VET_ORG = /\bVA\b|Veterans Affairs|Veterans Health|VAMC|Department of Defense|\bDoD\b|U\.S\. Army|US Army|Navy|Air Force|Marine Corps|Uniformed Services|Walter Reed/;
+  function vetFocus(s){ return VET_TEXT.test([s.title,(s.cond||[]).join(" "),s.summary||""].join(" ")) || VET_ORG.test(s.sponsor||""); }
+  function vaSite(s){ return (s.facs||[]).some(function(f){ return /\bVA\b|Veterans Affairs|VAMC|Veterans Health|Veterans Administration/.test(f); }); }
+  function forVets(s){ return vetFocus(s) || vaSite(s); }
+  function vetRank(s){ return vetFocus(s) ? 2 : (vaSite(s) ? 1 : 0); }
+  // Ketamine is also an everyday anesthetic. Hide surgery, sedation and emergency-care studies unless they also
+  // name a mental-health, addiction or chronic-pain condition. Hidden studies are counted and can be shown.
+  var SURG = /an(a)?esthe|sedat|intubat|\bsurg|operative|endoscop|colonoscop|bronchoscop|cesarean|caesarean|nerve block|emergence|delirium|\bICU\b|intensive care|critically ill|fracture|emergency department|\bERCP\b|tonsill|dental|craniotomy|laparoscop|arthroplast|bariatric|shivering|nausea|vomiting|hypotension|tracheal|bispectral|procedural/i;
+  var KEEP = /ptsd|post.?traumatic|depress|suicid|anxiety|substance|alcohol|opioid use|addiction|bipolar|obsessive|\bocd\b|chronic pain|neuropathic|fibromyalg|migraine|cluster|cancer|palliative|end.of.life|\btbi\b|brain injury|smok|nicotine|cocaine|methamph|gambling|eating disorder|anorexia|demoraliz|burnout|grief|psilocybin|mdma|ibogaine|\blsd\b|ayahuasca|\bdmt\b/i;
+  function isSurg(s){ var t=(s.title||"")+" "+(s.cond||[]).join(" "); return SURG.test(t) && !KEEP.test(t); }
+
+  // ---- join from home ----
+  var HOME_RE = /\bremote(ly)?\b|virtual|tele-?health|telemedicine|\bonline\b|from (their|your|participants'?) homes?|at[- ]home|home-based|web-based|internet-based|decentrali[sz]ed|\bsurvey\b/i;
+  function fromHome(s){ return HOME_RE.test((s.title||"")+" "+(s.summary||"")); }
+
+  // ---- near me ----
+  function hav(a,b){ var R=3958.8, r=Math.PI/180, dLat=(b.lat-a.lat)*r, dLon=(b.lon-a.lon)*r, x=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLon/2)*Math.sin(dLon/2); return 2*R*Math.asin(Math.sqrt(x)); }
+  function nearest(s){ if(!state.near || !(s.geo||[]).length) return null; var best=null; s.geo.forEach(function(g){ var d=hav(state.near,g); if(!best||d<best.d) best={d:d,c:g.c,s:g.s}; }); return best; }
+
+  // ---- private pre-screen (stays in this browser) ----
+  function fitRead(){ try{ return JSON.parse(LS.getItem("rs_fit")||"{}"); }catch(e){ return {}; } }
+  function fitWrite(f){ try{ LS.setItem("rs_fit",JSON.stringify(f)); }catch(e){} }
+  function takesRead(){ try{ return JSON.parse(LS.getItem("rs_takes")||"[]"); }catch(e){ return []; } }
+  function takesWrite(a){ try{ LS.setItem("rs_takes",JSON.stringify(a)); }catch(e){} }
+  function toYears(a){ var m=String(a||"").match(/([\d.]+)\s*(Year|Month|Week|Day)/i); if(!m) return null; var n=parseFloat(m[1]), u=m[2].toLowerCase(); return u==="year"?n:(u==="month"?n/12:(u==="week"?n/52:n/365)); }
+  // returns true (fits), false (outside the posted rules) or null (nothing to check)
+  function fitsMe(s){
+    var f=fitRead(), e=s.elig||{}, checked=false;
+    if(f.age){ var mn=toYears(e.min), mx=toYears(e.max); if(mn!=null||mx!=null){ checked=true; if((mn!=null&&f.age<mn)||(mx!=null&&f.age>mx)) return false; } }
+    if(f.sex && e.sex && e.sex!=="ALL"){ checked=true; if(e.sex!==f.sex) return false; }
+    if(f.sex && e.sex==="ALL") checked=true;
+    return checked ? true : null;
+  }
+  var MED_KEYS = [["psilocybin",/psilocybin|psilocyn/i],["lsd",/\blsd\b|lysergic/i],["fivemeo",/5-?meo/i],["ayahuasca",/ayahuasca|\bdmt\b/i],["mescaline",/mescaline/i],["mdma",/\bmdma\b|methylenedioxy/i],["ketamine",/ketamine|spravato/i],["ibogaine",/ibogaine|iboga/i]];
+  function studyMeds(s){ var t=(s.intr||[]).join(" ")+" "+(s.title||""); return MED_KEYS.filter(function(m){ return m[1].test(t); }).map(function(m){ return m[0]; }); }
+  function takeName(k){ var t=(window.MED_TAKES||[]).filter(function(x){ return x.k===k; })[0]; return t ? t.name : k; }
+  function mixNotes(s){
+    var takes=takesRead(); if(!takes.length) return "";
+    var meds=studyMeds(s), rows=(window.MED_INTERACTIONS||[]).filter(function(r){ var tk=[].concat(r.take); return tk.some(function(t){ return takes.indexOf(t)>=0; }) && (r.med||[]).some(function(m){ return meds.indexOf(m)>=0; }); });
+    var lv=window.MED_LEVELS||{}, names=window.MED_NAMES||{};
+    var h=rows.sort(function(a,b){ return ((lv[a.level]||{}).order||9)-((lv[b.level]||{}).order||9); }).map(function(r){
+      var tk=[].concat(r.take).filter(function(t){ return takes.indexOf(t)>=0; }).map(function(t){ var n=takeName(t); return n.charAt(0).toLowerCase()+n.slice(1); }).join(", ");
+      var md=(r.med||[]).filter(function(m){ return meds.indexOf(m)>=0; }).map(function(m){ return names[m]||m; }).join(", ");
+      var src=(r.src||[]).map(function(x){ return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.cite)+'</a>'; }).join(" · ");
+      return '<div class="note mix '+esc(r.level)+'"><b>'+esc((lv[r.level]||{}).label||"")+':</b> you take '+esc(tk)+', and this study gives '+esc(md)+'. '+GL(r.text)+(src?' <span class="from">Source: '+src+'</span>':'')+'</div>';
+    }).join("");
+    return h;
+  }
+
+  function ageTxt(a){ return String(a||"").replace(/\s*Years?$/i,"").trim(); }
+  function eligLine(s){
+    var e=s.elig; if(!e) return "";
+    var parts=[], mn=ageTxt(e.min), mx=ageTxt(e.max);
+    if(mn||mx) parts.push(mn&&mx ? "Ages "+mn+"–"+mx : (mn ? "Ages "+mn+" and up" : "Up to age "+mx));
+    if(e.sex) parts.push(e.sex==="ALL" ? "All sexes" : (e.sex==="MALE" ? "Men only" : (e.sex==="FEMALE" ? "Women only" : "")));
+    if(e.hv===true) parts.push("Accepts healthy volunteers"); else if(e.hv===false) parts.push("For people who have the condition");
+    parts=parts.filter(Boolean);
+    return parts.length ? '<div class="elig"><b>Who can join, at a glance:</b> '+esc(parts.join(" · "))+' <span class="from">(the full rules are on the study page)</span></div>' : "";
+  }
+  function placeboNote(s){
+    if((s.intr||[]).some(function(n){ return /placebo|sham/i.test(n); })) return "Some people in this study get a placebo (a look-alike with no active drug) instead of the study medicine.";
+    if(/RANDOM/i.test(s.alloc||"") && !/NON/i.test(s.alloc||"")) return "People are put into groups by chance, so you may get a comparison treatment instead of the study medicine.";
+    return "";
+  }
+  var STALE_BEFORE = (function(){ var d=new Date(); d.setMonth(d.getMonth()-18); return d.toISOString().slice(0,10); })();
+  function staleNote(s){
+    if(!s.updated || s.updated >= STALE_BEFORE) return "";
+    var d=new Date(s.updated+"T00:00:00"), m=isNaN(d)?s.updated:d.toLocaleString("en-US",{month:"long",year:"numeric"});
+    return "This listing was last updated "+m+". Ask the study team whether it is still enrolling before you plan around it.";
+  }
+  var PHASE_TXT = {
+    "EARLY_PHASE1":"Early phase 1: a very small first test in people, mainly about safety.",
+    "PHASE1":"Phase 1: tests safety in a small group, usually about 20–80 people.",
+    "PHASE2":"Phase 2: tests whether it works, and keeps studying safety, usually in about 100–300 people.",
+    "PHASE3":"Phase 3: confirms whether it works in large groups and compares it with other treatments.",
+    "PHASE4":"Phase 4: studies a treatment that is already approved, to learn more about it in everyday use."
+  };
+  function phaseExplain(s){
+    if(/OBSERV/i.test(s.type||"")) return "This is an observational study: researchers watch and measure, and the study does not give you a treatment.";
+    return (s.phase||"").split("/").map(function(p){ return PHASE_TXT[p]||""; }).filter(Boolean).join(" ");
+  }
+  var ASK = [
+    "Who is eligible, and what does screening involve? Will I need heart tests or blood work?",
+    "Would I need to stop or change any medicine I take now? Who manages that safely?",
+    "Could I get a placebo? Will I learn afterward which group I was in?",
+    "How many visits, over how long, and how far would I travel? Are travel and lodging covered?",
+    "Will I pay for any part of it, and is there payment for my time?",
+    "What happens if I have a bad reaction during or after the study? Who do I call?",
+    "Who reviewed and approved this study, and who is paying for it?",
+    "Will my own doctor or VA care team be told, and can I keep my regular appointments?",
+    "What support is there after the study ends, and how will I hear about the results?"
+  ];
+  function mailLink(s){
+    if(!s.contact || !s.contact.e) return "";
+    var subj="Question about study "+(s.id||"");
+    var body="Hello,\n\nI found your study \""+(s.title||"")+"\" ("+(s.id||"")+") on ClinicalTrials.gov and would like to learn whether I might be able to take part.\n\nCould you tell me about the screening steps, the time involved, and any costs or travel support?\n\nThank you,\n";
+    return '<a class="mailbtn" href="mailto:'+esc(s.contact.e)+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body)+'">Write to the study team</a> <span class="from">Opens your own email with a short draft you can change. Nothing is sent by us.</span>';
+  }
+
+  // ---- saved studies: one list shared with the Directory and topic hubs ----
+  var LS; try{ LS=window.localStorage; }catch(e){ LS=null; }
+  function slRead(){ try{ return JSON.parse(LS.getItem("rs_shortlist")||"[]"); }catch(e){ return []; } }
+  function slWrite(a){ try{ LS.setItem("rs_shortlist",JSON.stringify(a)); }catch(e){} }
+  function isSaved(id){ return slRead().some(function(x){ return x.id===id; }); }
+  function setSaved(item, on){
+    var a=slRead().filter(function(x){ return x.id!==item.id; }); if(on) a.unshift(item); slWrite(a);
+    if(window.OWH && OWH.isFollowing && OWH.toggleFollow){ try{ if(OWH.isFollowing(item.id)!==on) OWH.toggleFollow(item); }catch(e){} }
+  }
 
   function slim(st){
     var p = st.protocolSection || {};
@@ -165,7 +413,15 @@ OWH.ready.then(function(){
     var cc = ((p.contactsLocationsModule && p.contactsLocationsModule.centralContacts) || [])[0] || {};
     var intr = ((p.armsInterventionsModule && p.armsInterventionsModule.interventions) || []).map(function(x){return x.name;});
     var countries = []; loc.forEach(function(l){ if(l.country && countries.indexOf(l.country)<0) countries.push(l.country); });
+    var el = p.eligibilityModule || {}, di = (p.designModule && p.designModule.designInfo) || {};
+    var facs = []; loc.forEach(function(l){ if(l.facility && facs.length<40) facs.push(l.facility); });
+    var geo = []; loc.forEach(function(l){ if(l.geoPoint && typeof l.geoPoint.lat==="number" && geo.length<80) geo.push({lat:l.geoPoint.lat, lon:l.geoPoint.lon, c:l.city||"", s:l.state||l.country||""}); });
     return {
+      geo: geo,
+      elig: {min: el.minimumAge||"", max: el.maximumAge||"", sex: el.sex||"", hv: (el.healthyVolunteers===true||el.healthyVolunteers===false)?el.healthyVolunteers:null},
+      alloc: di.allocation||"", mask: (di.maskingInfo && di.maskingInfo.masking)||"",
+      summary: ((p.descriptionModule && p.descriptionModule.briefSummary) || "").slice(0,900),
+      facs: facs,
       id: p.identificationModule && p.identificationModule.nctId,
       title: p.identificationModule && p.identificationModule.briefTitle,
       status: p.statusModule && p.statusModule.overallStatus,
@@ -186,10 +442,18 @@ OWH.ready.then(function(){
 
   function matchMod(s, key){ var m=MODS.filter(function(x){return x.key===key;})[0]; if(!m) return true; return m.re.test((s.intr||[]).join(" ")+" "+(s.title||"")); }
   function matchCond(s, key){ var c=CONDS.filter(function(x){return x.key===key;})[0]; if(!c) return true; return c.re.test((s.cond||[]).join(" ")+" "+(s.title||"")); }
-  function usScoped(){ return state.usonly ? state.data.filter(function(s){ return s.us || !(s.locs||[]).length; }) : state.data; }
+  function baseOk(s){
+    if(!state.showSurg && isSurg(s)) return false;
+    if(state.vetonly && !forVets(s)) return false;
+    if(state.usonly && !(s.us || !(s.locs||[]).length)) return false;
+    if(state.homeonly && !fromHome(s)) return false;
+    if(state.fitonly && fitsMe(s)===false) return false;
+    return true;
+  }
+  function usScoped(){ return state.data.filter(baseOk); }
 
   function matchesFilters(s){
-    if(state.usonly && !(s.us || !(s.locs||[]).length)) return false;
+    if(!baseOk(s)) return false;
     if(state.mod!=="all" && !matchMod(s,state.mod)) return false;
     if(state.cond!=="all" && !matchCond(s,state.cond)) return false;
     if(state.q){ var q=state.q.toLowerCase(); var blob=[s.title,(s.cond||[]).join(" "),s.sponsor,(s.intr||[]).join(" "),(s.locs||[]).map(function(l){return l.c+" "+l.s+" "+l.co;}).join(" ")].join(" ").toLowerCase(); if(blob.indexOf(q)<0) return false; }
@@ -198,7 +462,8 @@ OWH.ready.then(function(){
 
   function statusBadge(st){ st=(st||"").toUpperCase(); if(st==="NOT_YET_RECRUITING") return {cls:"soon", b:"b-soon", t:"Opening soon"}; if(st==="ENROLLING_BY_INVITATION") return {cls:"inv", b:"b-inv", t:"By invitation"}; return {cls:"", b:"b-rec", t:"Recruiting"}; }
 
-  function followBtn(s){ if(!window.OWH) return ""; var on=OWH.isFollowing(s.id); return '<button class="owh-follow'+(on?" on":"")+'" data-id="'+esc(s.id)+'" data-title="'+esc(s.title||"")+'" data-url="https://clinicaltrials.gov/study/'+esc(s.id)+'" data-cond="'+esc((s.cond||[]).join(", "))+'">'+(on?"★ Following":"☆ Follow")+'</button>'; }
+  function followBtn(s){ var on=isSaved(s.id) || !!(window.OWH && OWH.isFollowing && OWH.isFollowing(s.id)); return '<button type="button" class="owh-follow'+(on?" on":"")+'" aria-pressed="'+on+'" data-id="'+esc(s.id)+'">'+(on?"★ Saved":"☆ Save")+'</button>'; }
+  var BYID = {}, CMP = [];
   function studyCard(s){
     var sb = statusBadge(s.status);
     var loc0 = (s.locs||[])[0];
@@ -214,6 +479,11 @@ OWH.ready.then(function(){
     if(s.phase) badges += ' <span class="badge b-phase">'+esc(phaseLabel(s.phase))+'</span>';
     badges += ' <span class="badge '+(isObs?"b-obs":"b-type")+'">'+(isObs?"Observational":"Interventional")+'</span>';
     if(s.us) badges += ' <span class="usflag">U.S. site</span>';
+    if(vetFocus(s)) badges += ' <span class="vtag" title="The study names veterans or the military, or is run by the VA or the military">Veteran-focused</span>';
+    else if(vaSite(s)) badges += ' <span class="vtag" title="At least one study site is a VA facility">Has a VA site</span>';
+    if(fromHome(s)) badges += ' <span class="hometag" title="The study description mentions remote, online or at-home parts">Some parts from home</span>';
+    var fit = fitsMe(s);
+    if(fit===true) badges += ' <span class="fittag">Fits your age and sex</span>';
     var contact = "";
     if(s.contact && (s.contact.e || s.contact.p)){
       var bits = [];
@@ -223,6 +493,19 @@ OWH.ready.then(function(){
       contact = '<div class="contact"><b>Study contact:</b> '+bits.join(" · ")+'</div>';
     }
     var url = "https://clinicaltrials.gov/study/"+esc(s.id);
+    BYID[s.id] = s;
+    var notes = "";
+    if(fit===false) notes += '<div class="note out">Outside the age or sex rules this study posts, based on what you entered.</div> ';
+    var mx = mixNotes(s); if(mx) notes += mx;
+    var pn = placeboNote(s); if(pn) notes += '<div class="note">'+GL(pn)+'</div> ';
+    var sn = staleNote(s); if(sn) notes += '<div class="note stale">'+esc(sn)+'</div>';
+    var more = '<details class="more"><summary>What to know and what to ask</summary><div class="morein">'
+      + (s.summary ? '<h4>What the study team says it is testing</h4><p>'+GL(s.summary)+'</p><p class="from">In the study team’s own words, from ClinicalTrials.gov. Not reviewed by us.</p>' : '')
+      + (phaseExplain(s) ? '<h4>What this kind of study means</h4><p>'+GL(phaseExplain(s))+'</p>' : '')
+      + '<h4>Questions to ask the study team</h4><ol>'+ASK.map(function(q){ return '<li>'+esc(q)+'</li>'; }).join("")+'</ol>'
+      + '<p class="from">Adapted from <a href="https://www.nih.gov/health-information/nih-clinical-research-trials-you/basics" target="_blank" rel="noopener">NIH ↗</a> and the <a href="https://www.research.va.gov/for_veterans/volunteering-faq.cfm" target="_blank" rel="noopener">VA research FAQ ↗</a>.</p>'
+      + mailLink(s)
+      + '</div></details>';
     return '<article class="study '+sb.cls+'">'
       + '<div class="stitle"><a href="'+url+'" target="_blank" rel="noopener">'+esc(s.title||"Untitled study")+' ↗</a></div>'
       + '<div class="badges">'+badges+'</div>'
@@ -230,8 +513,12 @@ OWH.ready.then(function(){
       + '<div class="smeta"><b>For:</b> '+esc((s.cond||[]).join(" · ")||"See study page")+'</div>'
       + '<div class="smeta"><b>Run by:</b> '+esc(s.sponsor||"—")+(s.enroll?' &nbsp;·&nbsp; <b>Enrolling:</b> ~'+esc(s.enroll):"")+'</div>'
       + '<div class="smeta"><b>Where:</b> '+where+'</div>'
+      + (function(){ var n=nearest(s); return n ? '<div class="dist">About '+Math.round(n.d).toLocaleString()+' miles from you · nearest site: '+esc([n.c,n.s].filter(Boolean).join(", "))+'</div>' : (state.near && !(s.geo||[]).length ? '<div class="vnote">No map location posted for this study.</div>' : ''); })()
+      + eligLine(s)
       + contact
-      + '<div class="sfoot"><span>'+esc(s.id||"")+(s.updated?' · updated '+esc(s.updated):"")+'</span><a href="'+url+'" target="_blank" rel="noopener">Eligibility &amp; details ↗</a> '+followBtn(s)+'</div>'
+      + (notes ? '<div>'+notes+'</div>' : '')
+      + more
+      + '<div class="sfoot"><span>'+esc(s.id||"")+(s.updated?' · updated '+esc(s.updated):"")+'</span><a href="'+url+'" target="_blank" rel="noopener">Eligibility &amp; details ↗</a> '+followBtn(s)+' <label class="cmpck"><input type="checkbox" data-cmp="'+esc(s.id)+'"'+(CMP.indexOf(s.id)>=0?' checked':'')+'> Compare</label></div>'
       + '</article>';
   }
 
@@ -245,7 +532,13 @@ OWH.ready.then(function(){
   }
 
   function render(){
-    var list = state.data.filter(matchesFilters).sort(function(a,b){ return (b.us-a.us) || (b.updated||"").localeCompare(a.updated||""); });
+    function rec(s){ return /^RECRUITING$/i.test(s.status||"") ? 1 : 0; }
+    var list = state.data.filter(matchesFilters).sort(function(a,b){ return (vetRank(b)-vetRank(a)) || (b.us-a.us) || (rec(b)-rec(a)) || (b.updated||"").localeCompare(a.updated||""); });
+    if(state.near){ list.forEach(function(s){ var n=nearest(s); s._d = n ? n.d : Infinity; }); list.sort(function(a,b){ return a._d-b._d; }); }
+    var takes = takesRead(), tb = document.getElementById("takesbox");
+    tb.hidden = !takes.length;
+    if(takes.length) tb.innerHTML = '<b>You told us you take:</b> '+esc(takes.map(takeName).join(", "))+'. Where we have documented a mixing risk with a study’s medicine, it shows on that study. Ask every study team whether you would need to stop or change anything. Never stop a prescribed medicine on your own.';
+    document.getElementById("homebox").hidden = !state.homeonly;
     var el = document.getElementById("results");
     if(!list.length){
       var ibog = (state.mod==="ibogaine");
@@ -258,7 +551,71 @@ OWH.ready.then(function(){
     }
     var cnt = document.getElementById("count");
     var scope = state.usonly ? "U.S." : "worldwide";
-    cnt.innerHTML = '<b>'+list.length+'</b> stud'+(list.length===1?"y":"ies")+' shown ('+scope+')'+(state.loading?' &nbsp;<span class="spin"></span>':"");
+    var nSurg = state.data.filter(function(s){ return isSurg(s) && (!state.usonly || s.us || !(s.locs||[]).length) && (!state.vetonly || forVets(s)); }).length;
+    var surgTxt = nSurg ? (state.showSurg
+        ? ' &nbsp;·&nbsp; <span class="vnote">including '+nSurg+' surgery and anesthesia studies</span> <button type="button" class="linkbtn" id="surgToggle">Hide them</button>'
+        : ' &nbsp;·&nbsp; <span class="vnote">'+nSurg+' surgery and anesthesia studies hidden</span> <button type="button" class="linkbtn" id="surgToggle">Show them</button>') : '';
+    cnt.innerHTML = '<b>'+list.length+'</b> stud'+(list.length===1?"y":"ies")+' shown ('+scope+')'+surgTxt+(state.loading?' &nbsp;<span class="spin"></span>':"");
+    var vc = state.data.filter(function(s){ return forVets(s) && (state.showSurg || !isSurg(s)) && (!state.usonly || s.us || !(s.locs||[]).length); }).length;
+    document.getElementById("vetlabel").textContent = "Veteran-focused or VA site ("+vc+")";
+    var hc = state.data.filter(function(s){ return fromHome(s) && (state.showSurg || !isSurg(s)) && (!state.usonly || s.us || !(s.locs||[]).length); }).length;
+    document.getElementById("homelabel").textContent = "Join from home ("+hc+")";
+    paintSaved();
+  }
+
+  function paintCmp(){
+    var tray=document.getElementById("cmptray");
+    tray.classList.toggle("on", CMP.length>0);
+    document.getElementById("cmptext").textContent = CMP.length+" of 3 studies picked to compare"+(CMP.length<2?" (pick at least 2)":"");
+    document.getElementById("cmpOpen").disabled = CMP.length<2;
+  }
+  function openCmp(){
+    var rows = CMP.map(function(id){ return BYID[id]; }).filter(Boolean); if(rows.length<2) return;
+    function cell(f){ return rows.map(function(s){ return '<td>'+f(s)+'</td>'; }).join(""); }
+    var meds=function(s){ var m=studyMeds(s).map(function(k){ return (window.MED_NAMES||{})[k]||k; }); return esc(m.join(", ")||(s.intr||[]).join(", ")); };
+    var h='<table class="cmpt"><thead><tr><th></th>'+rows.map(function(s){ return '<td>'+esc(s.title||s.id)+'</td>'; }).join("")+'</tr></thead><tbody>'
+      +'<tr><th>Medicine</th>'+cell(meds)+'</tr>'
+      +'<tr><th>For</th>'+cell(function(s){ return esc((s.cond||[]).join(", ")); })+'</tr>'
+      +'<tr><th>Status</th>'+cell(function(s){ return esc(statusBadge(s.status).t); })+'</tr>'
+      +'<tr><th>Phase</th>'+cell(function(s){ return esc(phaseLabel(s.phase)||(/OBSERV/i.test(s.type||"")?"Observational":"—")); })+'</tr>'
+      +'<tr><th>For veterans</th>'+cell(function(s){ return vetFocus(s)?"Veteran-focused":(vaSite(s)?"Has a VA site":"Not stated"); })+'</tr>'
+      +'<tr><th>Who can join</th>'+cell(function(s){ return eligLine(s).replace(/<[^>]+>/g,"").replace("Who can join, at a glance:","").replace("(the full rules are on the study page)","").trim()||"See study page"; })+'</tr>'
+      +'<tr><th>Placebo</th>'+cell(function(s){ return esc(placeboNote(s)||"No placebo named"); })+'</tr>'
+      +'<tr><th>From home</th>'+cell(function(s){ return fromHome(s)?"Mentions remote or at-home parts":"Not mentioned"; })+'</tr>'
+      +'<tr><th>Where</th>'+cell(function(s){ var n=nearest(s), l=(s.locs||[])[0]; return esc(n ? "About "+Math.round(n.d)+" miles · "+[n.c,n.s].filter(Boolean).join(", ") : (l?[l.c,l.s||l.co].filter(Boolean).join(", "):"See study page"))+(s.nloc>1?" (+"+(s.nloc-1)+" more)":""); })+'</tr>'
+      +'<tr><th>Enrolling</th>'+cell(function(s){ return s.enroll?"About "+esc(s.enroll)+" people":"—"; })+'</tr>'
+      +'<tr><th>Run by</th>'+cell(function(s){ return esc(s.sponsor||"—"); })+'</tr>'
+      +'<tr><th>Contact</th>'+cell(function(s){ var c=s.contact||{}; return esc([c.n,c.e,c.p].filter(Boolean).join(" · ")||"See study page"); })+'</tr>'
+      +'<tr><th>Last updated</th>'+cell(function(s){ return esc(s.updated||"—"); })+'</tr>'
+      +'<tr><th></th>'+cell(function(s){ return '<a href="https://clinicaltrials.gov/study/'+esc(s.id)+'" target="_blank" rel="noopener">Full study page ↗</a>'; })+'</tr>'
+      +'</tbody></table>';
+    document.getElementById("cmpBody").innerHTML=h;
+    var d=document.getElementById("cmpDlg"); if(d.showModal) d.showModal(); else d.setAttribute("open","");
+  }
+
+  function paintSaved(){
+    var a = slRead(), bar = document.getElementById("savedbar");
+    bar.classList.toggle("on", a.length>0);
+    document.getElementById("savedtext").innerHTML = '<b>'+a.length+'</b> saved stud'+(a.length===1?"y":"ies")+'. They also show on the Directory and in your topic-hub appointment sheets.';
+  }
+
+  function printSaved(){
+    var a = slRead(); if(!a.length) return;
+    var today = new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+    var h = '<p style="font-size:10pt;margin:0">Operation Whole Health · The Readiness Hub</p><h1>Studies I am looking at</h1><p style="margin:0 0 8pt">Printed '+esc(today)+'. Bring this to your doctor or VA care team before you contact a study.</p>';
+    h += '<h2>My saved studies</h2>';
+    a.forEach(function(x){
+      var s = BYID[x.id] || x, c = s.contact || {};
+      h += '<div class="ps"><b>'+esc(s.title||x.title||x.id)+'</b><br>'+esc(x.id)
+        + ((s.cond&&s.cond.join) ? ' · For: '+esc(s.cond.join(", ")) : (x.cond ? ' · '+esc(x.cond) : ''))
+        + (c.n||c.e||c.p ? '<br>Study contact: '+esc([c.n,c.e,c.p].filter(Boolean).join(" · ")) : '')
+        + '<br>'+esc(x.url || ("https://clinicaltrials.gov/study/"+x.id))+'</div>';
+    });
+    h += '<h2>Questions to ask the study team</h2><ol>'+ASK.map(function(q){ return '<li>'+esc(q)+'<div class="ln"></div></li>'; }).join("")+'</ol>';
+    h += '<h2>Medicines I take now</h2><p style="margin:0 0 4pt">Include methadone or buprenorphine, antidepressants, lithium and any heart medicines.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div>';
+    h += '<p class="pf">Study listings come from ClinicalTrials.gov. A listing is information, not a recommendation; whether a study is right and safe for you is decided by the study team and your own doctor. In crisis: dial 988, then press 1 (Veterans Crisis Line).</p>';
+    document.getElementById("packet").innerHTML = h;
+    window.print();
   }
 
   function countFor(dim, key){
@@ -315,10 +672,151 @@ OWH.ready.then(function(){
     items.forEach(function(it){ add(it.key,it.label); });
   }
 
+  // ---- finished studies with posted results ----
+  var MH_COND = "PTSD OR post-traumatic stress OR depression OR anxiety OR substance use OR alcohol use OR opioid use OR addiction OR chronic pain OR cancer OR end of life OR suicidal";
+  var FIN_TABS = [
+    {key:"mdma", label:"MDMA", intr:"MDMA", cond:MH_COND, re:/mdma|methylenedioxy/i},
+    {key:"psilocybin", label:"Psilocybin", intr:"psilocybin", cond:MH_COND, re:/psilocybin|psilocyn/i},
+    {key:"ketamine", label:"Ketamine & esketamine", intr:"ketamine OR esketamine", cond:MH_COND, re:/ketamine|spravato/i},
+    {key:"lsd", label:"LSD", intr:"LSD OR lysergic", cond:"", re:/\blsd\b|lysergic/i},
+    {key:"ibogaine", label:"Ibogaine", intr:"ibogaine OR noribogaine", cond:"", re:/ibogaine|iboga/i}
+  ];
+  // The registry search is loose ("LSD" also means lysosomal storage disease), so keep only studies that give the medicine.
+  function givesMed(s, t){ return (s.intr||[]).some(function(n){ return t.re.test(n); }) || t.re.test(s.title||""); }
+  var FIN_FIELDS = "NCTId,BriefTitle,OverallStatus,Phase,StudyType,Condition,InterventionName,LeadSponsorName,EnrollmentCount,ResultsFirstPostDate,CompletionDate,LocationFacility,LocationCountry,ReferencePMID,ReferenceType,ReferenceCitation";
+  function shortCite(c){
+    c=String(c||""); var parts=c.split(/\.\s+/), au=(parts[0]||"").split(",")[0].trim(), title=(parts[1]||"").trim(), journal=(parts[2]||"").trim(), yr=(c.match(/\b(19|20)\d{2}\b/)||[""])[0];
+    var who = au ? au.replace(/\s+[A-Z]{1,3}$/,"")+(/,/.test(parts[0]||"")?" et al.":"") : "";
+    return {title:title||c.slice(0,140), meta:[who, journal, yr].filter(Boolean).join(", ")};
+  }
+  var GRADE_TXT = {est:"Established", plaus:"Promising", draft:"Awaiting review"};
+  function researchMatch(citation){
+    var c=String(citation||"").toLowerCase(), rd=window.RESEARCH_DATA||[];
+    for(var i=0;i<rd.length;i++){ var d=String(rd[i].doi||"").toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//,""); if(d && c.indexOf(d)>=0) return {g:rd[i].g, doi:d}; }
+    return null;
+  }
+  function papersHtml(s){
+    var refs=(s.refs||[]).filter(function(r){ return r.pmid && (r.type==="RESULT"||r.type==="DERIVED"); });
+    refs.sort(function(a,b){ return (a.type==="RESULT"?0:1)-(b.type==="RESULT"?0:1); });
+    var search='<a href="https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(s.id)+'" target="_blank" rel="noopener">Search PubMed for this study ↗</a>';
+    if(!refs.length) return '<div class="papers"><b>Published papers:</b> none linked to this study on ClinicalTrials.gov yet. '+search+'</div>';
+    var shown=refs.slice(0,3).map(function(r){
+      var sc=shortCite(r.citation), m=researchMatch(r.citation);
+      return '<li><a href="https://pubmed.ncbi.nlm.nih.gov/'+esc(r.pmid)+'/" target="_blank" rel="noopener">'+esc(sc.title)+' ↗</a> <span class="from">'+esc(sc.meta)+(r.type==="RESULT"?" · listed by the study team":" · linked by the National Library of Medicine")+'</span>'
+        + (m ? ' <a class="graded '+esc(m.g)+'" href="hub-research.html?q='+encodeURIComponent(m.doi)+'" title="Open our graded finding in the Research library">Our grade: '+esc(GRADE_TXT[m.g]||m.g)+'</a>' : '')
+        + '</li>';
+    }).join("");
+    return '<div class="papers"><b>Published papers ('+refs.length+'):</b><ul>'+shown+'</ul>'+(refs.length>3?'<span class="from">Showing 3 of '+refs.length+'. </span>':'')+search+'</div>';
+  }
+  var fin = {tab:"mdma", cache:{}};
+  function finUrl(t){ return API+"?query.intr="+encodeURIComponent(t.intr)+(t.cond?"&query.cond="+encodeURIComponent(t.cond):"")+"&filter.overallStatus=COMPLETED,TERMINATED&aggFilters=results:with&sort="+encodeURIComponent("ResultsFirstPostDate:desc")+"&fields="+encodeURIComponent(FIN_FIELDS)+"&pageSize=25&format=json"; }
+  function finSlim(st){
+    var p=st.protocolSection||{}, sm=p.statusModule||{}, loc=(p.contactsLocationsModule&&p.contactsLocationsModule.locations)||[];
+    return { id:(p.identificationModule||{}).nctId, title:(p.identificationModule||{}).briefTitle, status:sm.overallStatus||"",
+      phase:((p.designModule&&p.designModule.phases)||[]).join("/"), type:(p.designModule&&p.designModule.studyType)||"",
+      cond:((p.conditionsModule&&p.conditionsModule.conditions)||[]).slice(0,4),
+      intr:((p.armsInterventionsModule&&p.armsInterventionsModule.interventions)||[]).map(function(x){return x.name;}).slice(0,6),
+      sponsor:(p.sponsorCollaboratorsModule&&p.sponsorCollaboratorsModule.leadSponsor&&p.sponsorCollaboratorsModule.leadSponsor.name)||"",
+      enroll:(p.designModule&&p.designModule.enrollmentInfo&&p.designModule.enrollmentInfo.count)||null,
+      posted:(sm.resultsFirstPostDateStruct&&sm.resultsFirstPostDateStruct.date)||"",
+      facs:loc.map(function(l){return l.facility||"";}).slice(0,40), us:loc.some(function(l){return l.country==="United States";}),
+      refs:((p.referencesModule&&p.referencesModule.references)||[]).map(function(r){ return {pmid:r.pmid||"", type:r.type||"", citation:r.citation||""}; }) };
+  }
+  function finCard(s){
+    BYID[s.id]=s;
+    var stopped=/TERMINATED/i.test(s.status), b='';
+    b += '<span class="badge '+(stopped?'b-soon':'b-inv')+'">'+(stopped?'Stopped early':'Finished')+'</span>';
+    if(s.phase) b += ' <span class="badge b-phase">'+esc(phaseLabel(s.phase))+'</span>';
+    if(vetFocus(s)) b += ' <span class="vtag">Veteran-focused</span>'; else if(vaSite(s)) b += ' <span class="vtag">Has a VA site</span>';
+    var url="https://clinicaltrials.gov/study/"+esc(s.id);
+    return '<article class="fin"><div class="stitle"><a href="'+url+'" target="_blank" rel="noopener">'+esc(s.title||"Untitled study")+' ↗</a></div>'
+      + '<div class="badges">'+b+'</div>'
+      + '<div class="smeta"><b>For:</b> '+esc((s.cond||[]).join(" · ")||"See study page")+'</div>'
+      + '<div class="smeta"><b>Run by:</b> '+esc(s.sponsor||"—")+(s.enroll?' &nbsp;·&nbsp; <b>People enrolled:</b> '+esc(s.enroll):'')+'</div>'
+      + (stopped ? '<div class="note">This study ended before it was planned to. The study page usually says why.</div>' : '')
+      + papersHtml(s)
+      + '<div class="sfoot"><span>'+esc(s.id)+(s.posted?' · results posted '+esc(s.posted):'')+'</span><a href="'+url+'?tab=results" target="_blank" rel="noopener">Read the posted results ↗</a> '+followBtn(s)+'</div></article>';
+  }
+  function finRender(){
+    var host=document.getElementById("finlist"), t=FIN_TABS.filter(function(x){return x.key===fin.tab;})[0], d=fin.cache[fin.tab];
+    Array.prototype.forEach.call(document.querySelectorAll("#fintabs .chip"), function(c){ var on=c.getAttribute("data-key")===fin.tab; c.classList.toggle("on",on); c.setAttribute("aria-pressed",on); });
+    if(d==="loading"){ host.innerHTML='<div class="empty">Loading finished '+esc(t.label)+' studies… <span class="spin"></span></div>'; return; }
+    if(d==="error"){ host.innerHTML='<div class="empty">Could not reach ClinicalTrials.gov just now. <a href="https://clinicaltrials.gov/search?intr='+encodeURIComponent(t.intr)+'&aggFilters=results:with" target="_blank" rel="noopener">Search finished studies there ↗</a></div>'; return; }
+    if(!d) return;
+    if(!d.length){ host.innerHTML='<div class="empty">No finished '+esc(t.label)+' study has posted results to ClinicalTrials.gov yet.'+(t.key==="ibogaine"?' Most ibogaine treatment happens in clinics that never register a study, so there is very little public data. See the <a href="hub-topic.html?t=ibogaine">ibogaine hub</a> for what is known.':'')+'</div>'; return; }
+    var list=d.slice().sort(function(a,b){ return (vetRank(b)-vetRank(a)) || (b.posted||"").localeCompare(a.posted||""); });
+    host.innerHTML = '<p class="vnote" style="margin:0 0 10px">'+list.length+' finished stud'+(list.length===1?'y':'ies')+' with posted results'+(list.length>=25?' (the 25 most recent)':'')+'.</p>' + list.map(finCard).join("");
+  }
+  function finLoad(key){
+    fin.tab=key; if(fin.cache[key] && fin.cache[key]!=="error"){ finRender(); return; }
+    var t=FIN_TABS.filter(function(x){return x.key===key;})[0]; fin.cache[key]="loading"; finRender();
+    fetch(finUrl(t)).then(function(r){ return r.ok ? r.json() : Promise.reject(); }).then(function(j){
+      fin.cache[key]=(j.studies||[]).map(finSlim).filter(function(s){ return s.id && !isSurg(s) && givesMed(s,t); }); if(fin.tab===key) finRender();
+    }).catch(function(){ fin.cache[key]="error"; if(fin.tab===key) finRender(); });
+  }
+  (function(){
+    var host=document.getElementById("fintabs");
+    FIN_TABS.forEach(function(t){ var c=document.createElement("button"); c.type="button"; c.className="chip"; c.setAttribute("data-key",t.key); c.textContent=t.label; c.onclick=function(){ finLoad(t.key); }; host.appendChild(c); });
+    var started=false; function go(){ if(!started){ started=true; finLoad("mdma"); } }
+    if("IntersectionObserver" in window){ var io=new IntersectionObserver(function(es){ if(es.some(function(e){return e.isIntersecting;})){ go(); io.disconnect(); } },{rootMargin:"400px"}); io.observe(document.getElementById("finished")); }
+    else go();
+  })();
+
   document.getElementById("q").addEventListener("input", function(e){ state.q=e.target.value.trim(); render(); });
   document.getElementById("usonly").addEventListener("change", function(e){ state.usonly=e.target.checked; updateCounts(); render(); });
   document.getElementById("refresh").addEventListener("click", fetchLive);
-  document.getElementById("results").addEventListener("click", function(e){ var b=e.target.closest?e.target.closest(".owh-follow"):null; if(!b||!window.OWH) return; var on=OWH.toggleFollow({id:b.getAttribute("data-id"),title:b.getAttribute("data-title"),url:b.getAttribute("data-url"),cond:b.getAttribute("data-cond")}); b.classList.toggle("on",on); b.innerHTML=on?"★ Following":"☆ Follow"; });
+  function onSaveClick(e){
+    var b=e.target.closest?e.target.closest(".owh-follow"):null; if(!b) return;
+    var id=b.getAttribute("data-id"), s=BYID[id]; if(!s) return;
+    var on=!b.classList.contains("on");
+    setSaved({id:s.id, title:s.title, url:"https://clinicaltrials.gov/study/"+s.id, cond:(s.cond||[]).join(", "), contact:s.contact||{}}, on);
+    b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); b.innerHTML=on?"★ Saved":"☆ Save";
+    paintSaved();
+  }
+  document.getElementById("results").addEventListener("click", onSaveClick);
+  document.getElementById("finlist").addEventListener("click", onSaveClick);
+  document.getElementById("vetonly").addEventListener("change", function(e){ state.vetonly=e.target.checked; updateCounts(); render(); });
+  document.getElementById("count").addEventListener("click", function(e){ if(e.target && e.target.id==="surgToggle"){ state.showSurg=!state.showSurg; updateCounts(); render(); var t=document.getElementById("surgToggle"); if(t) t.focus(); } });
+  document.getElementById("printSaved").addEventListener("click", printSaved);
+  // ---- pre-screen controls ----
+  (function(){
+    var f=fitRead(), ageEl=document.getElementById("fitAge"), sexEl=document.getElementById("fitSex"), host=document.getElementById("fitTakes");
+    if(f.age) ageEl.value=f.age; if(f.sex) sexEl.value=f.sex;
+    function saveFit(){ var a=parseInt(ageEl.value,10); fitWrite({age:(a>=18&&a<=110)?a:null, sex:sexEl.value||""}); render(); }
+    ageEl.addEventListener("change", saveFit); ageEl.addEventListener("input", function(){ if(String(ageEl.value).length>=2) saveFit(); });
+    sexEl.addEventListener("change", saveFit);
+    function paintTakes(){ var t=takesRead(); Array.prototype.forEach.call(host.querySelectorAll(".take"), function(b){ b.setAttribute("aria-pressed", t.indexOf(b.getAttribute("data-k"))>=0); }); }
+    (window.MED_TAKES||[]).forEach(function(t){ var b=document.createElement("button"); b.type="button"; b.className="take"; b.setAttribute("data-k",t.k); b.setAttribute("aria-pressed","false"); b.title=t.eg||""; b.textContent=t.name;
+      b.onclick=function(){ var a=takesRead(), i=a.indexOf(t.k); if(i>=0) a.splice(i,1); else a.push(t.k); takesWrite(a); paintTakes(); render(); }; host.appendChild(b); });
+    paintTakes();
+    document.getElementById("fitOnly").addEventListener("change", function(e){ state.fitonly=e.target.checked; updateCounts(); render(); });
+    document.getElementById("fitClear").addEventListener("click", function(){ try{ LS.removeItem("rs_fit"); }catch(e){} takesWrite([]); ageEl.value=""; sexEl.value=""; state.fitonly=false; document.getElementById("fitOnly").checked=false; paintTakes(); updateCounts(); render(); });
+  })();
+  document.getElementById("homeonly").addEventListener("change", function(e){ state.homeonly=e.target.checked; updateCounts(); render(); });
+  document.getElementById("nearBtn").addEventListener("click", function(){
+    var b=this;
+    if(state.near){ state.near=null; b.setAttribute("aria-pressed","false"); b.textContent="Sort by nearest to me"; render(); return; }
+    if(!navigator.geolocation){ b.textContent="Location isn't available in this browser"; return; }
+    b.textContent="Finding you…";
+    navigator.geolocation.getCurrentPosition(function(pos){
+      state.near={lat:pos.coords.latitude, lon:pos.coords.longitude}; b.setAttribute("aria-pressed","true"); b.textContent="Sorted by nearest · turn off"; render();
+    }, function(){ b.textContent="Couldn't get your location · try again"; }, {enableHighAccuracy:false, timeout:10000, maximumAge:600000});
+  });
+  // ---- compare ----
+  function onCmp(e){
+    var c=e.target; if(!c || !c.getAttribute || !c.getAttribute("data-cmp")) return;
+    var id=c.getAttribute("data-cmp"), i=CMP.indexOf(id);
+    if(c.checked){ if(CMP.length>=3){ c.checked=false; document.getElementById("cmptext").textContent="You can compare up to 3 studies. Untick one first."; return; } if(i<0) CMP.push(id); }
+    else if(i>=0) CMP.splice(i,1);
+    paintCmp();
+  }
+  document.getElementById("results").addEventListener("change", onCmp);
+  document.getElementById("cmpOpen").addEventListener("click", openCmp);
+  document.getElementById("cmpClose").addEventListener("click", function(){ var d=document.getElementById("cmpDlg"); if(d.close) d.close(); else d.removeAttribute("open"); });
+  document.getElementById("cmpClear").addEventListener("click", function(){ CMP=[]; Array.prototype.forEach.call(document.querySelectorAll("[data-cmp]"), function(x){ x.checked=false; }); paintCmp(); });
+  document.getElementById("cmpDlg").addEventListener("click", function(e){ if(e.target===this && this.close) this.close(); });
+  paintCmp();
+
   buildChips("modchips", MODS, "mod");
   buildChips("condchips", CONDS, "cond");
 

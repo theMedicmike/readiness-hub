@@ -199,7 +199,7 @@
   function GL(s){ return window.glossify?window.glossify(s):esc(s); }
   function catLabel(k){ for(var i=0;i<CATS.length;i++)if(CATS[i][0]===k)return CATS[i][1]; return k; }
   function chips(){ var box=document.getElementById("cats"); CATS.forEach(function(c){ var b=document.createElement("button"); b.className="chip"+(c[0]==="all"?" on":""); b.textContent=c[1]; b.dataset.k=c[0]; b.addEventListener("click",function(){ sel.cat=c[0]; box.querySelectorAll(".chip").forEach(function(x){x.classList.toggle("on",x.dataset.k===c[0]);}); paint(); }); box.appendChild(b); }); }
-  function matches(e){ if(!sel.grades[e.g])return false; if(sel.cat!=="all"&&e.c.indexOf(sel.cat)<0)return false; if(sel.q){var q=sel.q.toLowerCase(); if((e.t+" "+e.cite+" "+e.p+" "+e.design).toLowerCase().indexOf(q)<0)return false;} return true; }
+  function matches(e){ if(!sel.grades[e.g])return false; if(sel.cat!=="all"&&e.c.indexOf(sel.cat)<0)return false; if(sel.q){var q=sel.q.toLowerCase(); if((e.t+" "+e.cite+" "+e.p+" "+e.design+" "+(e.doi||"")).toLowerCase().indexOf(q)<0)return false;} return true; }
   function paint(){
     var list=document.getElementById("list"), F=D.filter(matches), expand=document.getElementById("expandAll").checked;
     var TOP=window.RESEARCH_TOPICS||{}, hl=document.getElementById("hubLink");
@@ -240,6 +240,7 @@
   document.getElementById("submitOpen").addEventListener("click",function(){ document.getElementById("sform").classList.toggle("open"); });
   document.getElementById("submitSend").addEventListener("click",function(){ var doi=document.getElementById("sdoi").value.trim(); if(!doi){document.getElementById("sdoi").focus();return;} try{var a=JSON.parse(LS.getItem("rs_submissions")||"[]");a.push({doi:doi,title:document.getElementById("stitle").value,note:document.getElementById("snote").value});LS.setItem("rs_submissions",JSON.stringify(a));}catch(e){} document.getElementById("sdoi").value=document.getElementById("stitle").value=document.getElementById("snote").value=""; document.getElementById("sok").style.display="block"; });
   chips(); paint();
+  try{ var qp=new URLSearchParams(location.search).get("q"); if(qp){ var qi=document.getElementById("q"); qi.value=qp; sel.q=qp; paint(); } }catch(e){}
 })();
 </script>
 </body>
