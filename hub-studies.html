@@ -825,4 +825,5 @@ OWH.ready.then(function(){
   setInterval(fetchLive, 15*60*1000);
 });
 </script>
+<script data-qparam>(function(){var q=new URLSearchParams(location.search).get("q");if(!q)return;function go(){var i=document.getElementById("q");if(!i)return;i.value=q;i.dispatchEvent(new Event("input",{bubbles:true}));}if(window.OWH&&OWH.ready)OWH.ready.then(function(){setTimeout(go,60);});else setTimeout(go,600);})();</script>
 </body></html>
