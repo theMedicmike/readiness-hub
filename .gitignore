@@ -1,2 +1,5 @@
 .DS_Store
 Thumbs.db
+
+# Database files: never public
+supabase-*.sql
