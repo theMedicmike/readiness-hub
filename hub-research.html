@@ -139,7 +139,7 @@
         <div class="gtier"><span class="gb t-hyp">Hypothesis</span><div class="gt"><b>An open question.</b> Being studied. We say so plainly — don't treat it as settled.</div></div>
         <div class="gtier"><span class="gb t-draft">Awaiting review</span><div class="gt"><b>Not graded yet.</b> New studies we pull from PubMed land here first. We show them so you can see what's coming — but they carry no grade until the council reviews them.</div></div>
         <p class="crit">What we weigh: study design (a randomized trial counts for more than a single case report), how consistently studies agree, whether it's shown in people or only in the lab, and the size of the effect. Every finding links to its primary source so you can check it yourself.</p>
-        <p class="rev"><b>Review status, stated plainly:</b> findings are curated and graded by the standards council and last curated December 2026. An <b>independent clinician co-signer has not yet signed off</b> — when one does, their name and credentials will appear here. We'd rather show you that honestly than imply a review that hasn't happened.</p>
+        <p class="rev"><b>Review status, stated plainly:</b> findings are curated and graded by Operation Whole Health, awaiting physician review, and last curated December 2026. An <b>independent clinician co-signer has not yet signed off</b> — when one does, their name and credentials will appear here. We'd rather show you that honestly than imply a review that hasn't happened.</p>
       </div>
     </div>
 
@@ -147,14 +147,14 @@
 
     <div class="submit">
       <h3>A living library</h3>
-      <p>Findings are curated and evidence-graded by the standards council, and each links to its source on PubMed. Know a study we're missing? Submit it for review — nothing is listed until it's checked.</p>
+      <p>Findings are curated and evidence-graded by Operation Whole Health, awaiting physician review, and each links to its source on PubMed. Know a study we're missing? Submit it for review — nothing is listed until it's checked.</p>
       <button class="btn" id="submitOpen">Submit a study for review</button>
       <div class="sform" id="sform">
         <label for="sdoi">DOI or link</label><input id="sdoi" type="text" placeholder="https://doi.org/…">
         <label for="stitle">What does it show? (one line)</label><input id="stitle" type="text" placeholder="e.g. Magnesium lowers ibogaine's QT effect in…">
         <label for="snote">Anything else for the reviewers (optional)</label><textarea id="snote" rows="2"></textarea>
         <button class="btn" id="submitSend" style="margin-top:12px">Send to the review queue</button>
-        <div class="ok" id="sok">Thank you — sent to the standards council's review queue. We check every submission before it's listed.</div>
+        <div class="ok" id="sok">Thank you — sent to our review queue. We check every submission before it's listed.</div>
       </div>
     </div>
 
@@ -223,7 +223,7 @@
         '<div class="detail">'+
           '<div class="layer"><span class="lh">What this means for you</span><p>'+GL(e.p)+'</p></div>'+
           askLayer+
-          '<div class="layer"><span class="lh">The evidence &amp; why this grade</span><p><b>'+esc(e.design)+'.</b> '+GL(e.why)+'</p><p class="rev">'+(e.status==="draft"?'Auto-added from PubMed'+(e.added?' '+esc(e.added):'')+' · not yet graded by the standards council.':'Curated Dec 2026 · independent clinician review pending.')+'</p></div>'+
+          '<div class="layer"><span class="lh">The evidence &amp; why this grade</span><p><b>'+esc(e.design)+'.</b> '+GL(e.why)+'</p><p class="rev">'+(e.status==="draft"?'Auto-added from PubMed'+(e.added?' '+esc(e.added):'')+' · not yet graded.':'Curated Dec 2026 · independent clinician review pending.')+'</p></div>'+
           '<div class="ecats">'+cats+'</div>'+
         '</div>'+
       '</div>';
