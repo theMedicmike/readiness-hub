@@ -67,6 +67,9 @@
   .ehead{display:flex;gap:13px;align-items:flex-start;padding:15px 17px;cursor:pointer}
   .tag{flex:none;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff;padding:3px 9px;border-radius:20px;margin-top:2px;cursor:help}
   .t-est{background:var(--est)}.t-plaus{background:var(--plaus)}.t-hyp{background:var(--hyp)}
+  .t-draft{background:#fff;color:#5c6b7a;border:1px dashed #9aa6b2}
+  .gd.draft{background:#fff;border:1.5px dashed #9aa6b2}
+  .entry.draft{border-left:3px dashed #9aa6b2;background:#fcfcfa}
   .ebody{flex:1}
   .body{font-size:15px;color:var(--ink)}
   .jr{display:block;font-size:12.5px;color:var(--muted);margin-top:6px}
@@ -94,7 +97,7 @@
   .foot .l{color:#9fb6cd;margin-top:10px}
   @media(max-width:700px){.hero,.controls,.list,.submit,.foot,.method .mbody{padding-left:20px;padding-right:20px}.detail{padding-left:20px}}
 </style>
-<script src="owh-config.js"></script><script src="owh-app.js"></script>
+<script src="owh-config.js"></script><script src="owh-app.js"></script><script src="research-data.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -117,6 +120,7 @@
         <span class="gchip" data-g="est"><span class="gd est"></span>Established</span>
         <span class="gchip" data-g="plaus"><span class="gd plaus"></span>Promising</span>
         <span class="gchip" data-g="hyp"><span class="gd hyp"></span>Hypothesis</span>
+        <span class="gchip" data-g="draft"><span class="gd draft"></span>Awaiting review</span>
         <button class="howlink" id="howBtn">How we grade ▸</button>
       </div>
       <div class="countline"><span id="count"></span> &nbsp;·&nbsp; <label class="expandall"><input type="checkbox" id="expandAll"> Show the detail on every finding</label></div>
@@ -128,6 +132,7 @@
         <div class="gtier"><span class="gb t-est">Established</span><div class="gt"><b>You can rely on it.</b> Consistent evidence across multiple studies, or a well-understood biological mechanism confirmed in humans.</div></div>
         <div class="gtier"><span class="gb t-plaus">Promising</span><div class="gt"><b>Encouraging, not proven.</b> Early or limited evidence — often a single small study, or a mechanism not yet confirmed to change outcomes in people.</div></div>
         <div class="gtier"><span class="gb t-hyp">Hypothesis</span><div class="gt"><b>An open question.</b> Being studied. We say so plainly — don't treat it as settled.</div></div>
+        <div class="gtier"><span class="gb t-draft">Awaiting review</span><div class="gt"><b>Not graded yet.</b> New studies we pull from PubMed land here first. We show them so you can see what's coming — but they carry no grade until the council reviews them.</div></div>
         <p class="crit">What we weigh: study design (a randomized trial counts for more than a single case report), how consistently studies agree, whether it's shown in people or only in the lab, and the size of the effect. Every finding links to its primary source so you can check it yourself.</p>
         <p class="rev"><b>Review status, stated plainly:</b> findings are curated and graded by the standards council and last curated December 2026. An <b>independent clinician co-signer has not yet signed off</b> — when one does, their name and credentials will appear here. We'd rather show you that honestly than imply a review that hasn't happened.</p>
       </div>
@@ -158,9 +163,9 @@
 (function(){
   "use strict";
   var CATS=[["all","All"],["ibogaine","Ibogaine"],["psilsd","Psilocybin / LSD"],["mdma","MDMA"],["ketamine","Ketamine"],["cannabis","Cannabis"],["kratom","Kratom"],["terrain","Brain terrain"],["prep","Safety of prep"]];
-  var GLABEL={est:"Established",plaus:"Promising",hyp:"Hypothesis"};
-  var GLOSS={est:"Established — consistent evidence you can rely on.",plaus:"Promising — early or limited evidence; encouraging, not proven.",hyp:"Hypothesis — an open question still being studied."};
-  var D=[
+  var GLABEL={est:"Established",plaus:"Promising",hyp:"Hypothesis",draft:"Awaiting review"};
+  var GLOSS={est:"Established — consistent evidence you can rely on.",plaus:"Promising — early or limited evidence; encouraging, not proven.",hyp:"Hypothesis — an open question still being studied.",draft:"Awaiting review — added from PubMed, not yet graded by the council."};
+  var D=(window.RESEARCH_DATA&&window.RESEARCH_DATA.length)?window.RESEARCH_DATA.slice():[
     {g:"plaus",c:["ibogaine"],t:"Magnesium–ibogaine therapy improved disability, PTSD, depression & anxiety in 30 Special-Operations veterans with TBI (open-label).",cite:"Cherian et al., Nature Medicine, 2024",doi:"https://doi.org/10.1038/s41591-023-02705-w",p:"In an early veteran study, adding magnesium to ibogaine went along with real improvements in PTSD, depression and anxiety.",design:"Open-label study · 30 veterans (no control group)",why:"A single, small, open-label study with no comparison group — encouraging, but not yet proof.",ask:"Would magnesium and cardiac monitoring make this safer for me?"},
     {g:"plaus",c:["psilsd"],t:"Psilocybin-assisted therapy significantly reduced heavy-drinking days in alcohol use disorder (RCT); no serious adverse events.",cite:"Bogenschutz et al., JAMA Psychiatry, 2022",doi:"https://doi.org/10.1001/jamapsychiatry.2022.2096",p:"In a controlled trial, psilocybin therapy cut the number of heavy-drinking days, with no serious harms.",design:"Randomized controlled trial",why:"One rigorous randomized trial with a positive result — promising, but awaiting larger replication.",ask:"Could I be a candidate for a psilocybin trial for alcohol use?"},
     {g:"est",c:["ibogaine"],t:"Iboga alkaloids block the cardiac hERG channel → QT prolongation & risk of fatal arrhythmia.",cite:"Alper et al., Cardiovascular Toxicology, 2016",doi:"https://doi.org/10.1007/s12012-015-9311-5",p:"Ibogaine can disturb the heart's electrical timing (the QT interval), which can trigger a dangerous rhythm. This is why a heart check comes first.",design:"Pharmacology / toxicology review",why:"A well-established drug mechanism (hERG block) seen consistently across lab and clinical reports.",ask:"Can we check my QT interval before considering ibogaine?"},
@@ -180,7 +185,7 @@
     {g:"plaus",c:["terrain","psilsd"],t:"Psychedelics/psychoplastogens drive plasticity via BDNF-TrkB-mTOR + immunomodulation.",cite:"Dolenec et al., Pharmaceuticals, 2026",doi:"https://doi.org/10.3390/ph19020316",p:"Psychedelics may help the brain rewire by boosting BDNF pathways and calming inflammation.",design:"Mechanistic review (2026)",why:"An active area of lab research — being studied, not proven in patients.",ask:""},
     {g:"est",c:["prep"],t:"Blood-metal levels poorly predict brain levels; chelating the non-overloaded caused lasting harm — test first, don't over-detox.",cite:"Smith & Strupp, J Medical Toxicology, 2013",doi:"https://doi.org/10.1007/s13181-013-0339-2",p:"Blood metal levels don't reflect what's in the brain, and “detoxing” someone who isn't overloaded has caused lasting harm. Test first; don't over-detox.",design:"Clinical toxicology study",why:"A documented harm from over-treatment — a clear cautionary finding.",ask:"Should I be tested before any “detox” — not just treated?"}
   ];
-  var sel={q:"",cat:"all",grades:{est:true,plaus:true,hyp:true}};
+  var sel={q:"",cat:"all",grades:{est:true,plaus:true,hyp:true,draft:true}};
   var LS; try{LS=window.localStorage;}catch(e){LS=null;}
   function sRead(){ try{return JSON.parse(LS.getItem("rs_research")||"[]");}catch(e){return [];} }
   function sWrite(a){ try{LS.setItem("rs_research",JSON.stringify(a));}catch(e){} }
@@ -193,7 +198,8 @@
   function paint(){
     var list=document.getElementById("list"), F=D.filter(matches), expand=document.getElementById("expandAll").checked;
     var nEst=D.filter(function(e){return e.g==="est";}).length, nPl=D.filter(function(e){return e.g==="plaus";}).length, nHy=D.filter(function(e){return e.g==="hyp";}).length;
-    document.getElementById("count").innerHTML="Showing <b>"+F.length+"</b> of "+D.length+" findings &nbsp;·&nbsp; "+nEst+" Established · "+nPl+" Promising · "+nHy+" Hypothesis";
+    var nDr=D.filter(function(e){return e.g==="draft";}).length;
+    document.getElementById("count").innerHTML="Showing <b>"+F.length+"</b> of "+D.length+" findings &nbsp;·&nbsp; "+nEst+" Established · "+nPl+" Promising · "+nHy+" Hypothesis"+(nDr?" · "+nDr+" awaiting review":"");
     if(!F.length){ list.innerHTML='<div class="empty">No findings match. Try a different medicine, grade, or search term.</div>'; return; }
     list.innerHTML=F.map(function(e){
       var cats=e.c.map(function(k){return '<span class="ec" data-k="'+k+'">'+esc(catLabel(k))+'</span>';}).join("");
@@ -209,7 +215,7 @@
         '<div class="detail">'+
           '<div class="layer"><span class="lh">What this means for you</span><p>'+esc(e.p)+'</p></div>'+
           askLayer+
-          '<div class="layer"><span class="lh">The evidence &amp; why this grade</span><p><b>'+esc(e.design)+'.</b> '+esc(e.why)+'</p><p class="rev">Curated Dec 2026 · independent clinician review pending.</p></div>'+
+          '<div class="layer"><span class="lh">The evidence &amp; why this grade</span><p><b>'+esc(e.design)+'.</b> '+esc(e.why)+'</p><p class="rev">'+(e.status==="draft"?'Auto-added from PubMed'+(e.added?' '+esc(e.added):'')+' · not yet graded by the standards council.':'Curated Dec 2026 · independent clinician review pending.')+'</p></div>'+
           '<div class="ecats">'+cats+'</div>'+
         '</div>'+
       '</div>';
