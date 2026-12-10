@@ -87,6 +87,43 @@
   .go a{font-size:13.5px;font-weight:700;border:1px solid var(--line);border-radius:9px;padding:9px 14px;background:#fff}
   .go a:hover{border-color:var(--gold)}
   .note{font-size:12.5px;color:var(--muted);margin-top:12px}
+  .pbtn{display:inline-block;margin-top:18px;background:var(--gold);color:#241606;border:0;border-radius:8px;padding:10px 16px;font:700 13.5px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer}
+  .pbtn.alt{background:#fff;color:var(--navy);border:1px solid var(--gold-soft);margin-top:14px}
+  .pbtn:hover{filter:brightness(1.04)}
+  #packet{display:none}
+  @media print{
+    body{background:#fff}
+    .wrap{display:none!important}
+    #packet{display:block!important;color:#000;font:11.5pt/1.45 Georgia,"Times New Roman",serif}
+    @page{margin:15mm}
+  }
+  #packet h1{font-size:19pt;margin:1.5mm 0}
+  #packet h2{font-size:13pt;margin:6mm 0 2mm;border-bottom:1px solid #999;padding-bottom:1mm}
+  #packet h3{font-size:11pt;margin:4mm 0 1mm}
+  #packet p,#packet li{margin:0 0 1.5mm}
+  #packet ul,#packet ol{margin:0 0 2mm;padding-left:6mm}
+  .pk-org{font:9pt system-ui,Arial,sans-serif;color:#555;letter-spacing:.04em}
+  .pk-date{font:10pt system-ui,Arial,sans-serif;color:#444}
+  .pk-two{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+  .pk-q li{margin:0 0 3mm}
+  .pk-q .box{display:inline-block;width:3.2mm;height:3.2mm;border:1px solid #333;margin-right:2mm;vertical-align:-.4mm}
+  .pk-q .ans{border-bottom:1px solid #bbb;height:7mm}
+  .lines div{border-bottom:1px solid #bbb;height:8mm}
+  .pk-hint{font:9.5pt system-ui,Arial,sans-serif;color:#555}
+  .pk-src{color:#555;font-size:9.5pt}
+  .pk-foot{margin-top:8mm;font:9pt system-ui,Arial,sans-serif;color:#444;border-top:1px solid #999;padding-top:2mm}
+  .trial{border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin:9px 0;background:#fff}
+  .trow{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+  .tt{font-weight:600;font-size:15px;color:var(--ink)}
+  .tm{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .ttags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px}
+  .tg{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;background:#eef2f4;color:#3a4854}
+  .tg.vet{background:#e5efe9;color:#1f6a4a}
+  .tg.ptsd{background:#eaf0f8;color:#294a79}
+  .tl{font-size:13px;color:#33424f;margin:4px 0 6px}
+  .trial a{font-size:12.5px;font-weight:700}
+  .tmeta{font-size:13.5px;color:var(--muted);margin:0 0 6px;display:flex;align-items:center;gap:8px}
+  .live{width:8px;height:8px;border-radius:50%;background:var(--est);display:inline-block;flex:none}
   .kw{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   @media(max-width:760px){.kw{grid-template-columns:1fr}}
   .kcol{border-radius:12px;padding:16px 18px;border:1px solid var(--line)}
@@ -99,7 +136,7 @@
   .foot .l{color:#9fb6cd;margin-top:10px}
   @media(max-width:700px){.strip,.hero,.sec,.foot{padding-left:20px;padding-right:20px}.detail{padding-left:20px}}
 </style>
-<script src="owh-config.js"></script><script src="owh-app.js"></script><script src="research-data.js"></script>
+<script src="owh-config.js"></script><script src="owh-app.js"></script><script src="research-data.js"></script><script src="glossary.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -115,6 +152,7 @@
     </div>
   </div>
 
+<div id="packet"></div>
 <script>
 (function(){
   "use strict";
@@ -124,9 +162,15 @@
   var GLOSS={est:"Established — consistent evidence you can rely on.",plaus:"Promising — early or limited evidence; encouraging, not proven.",hyp:"Hypothesis — an open question still being studied.",draft:"Awaiting review — added from PubMed, not yet graded by the council."};
   var GCOLOR={est:"var(--est)",plaus:"var(--plaus)",hyp:"var(--hyp)",draft:"#b8c0c8"};
   var GROUPS=["est","plaus","hyp","draft"];
+  // live trials (same ClinicalTrials.gov v2 feed the Directory and Studies pages use)
+  var API="https://clinicaltrials.gov/api/v2/studies",
+      TSTAT="RECRUITING,NOT_YET_RECRUITING,ENROLLING_BY_INVITATION",
+      TFIELDS="NCTId,BriefTitle,OverallStatus,Phase,Condition,LeadSponsorName,LocationCity,LocationState,LocationCountry,MinimumAge,MaximumAge,Sex";
+  var TRIAL_TERMS={ibogaine:"ibogaine OR noribogaine",psilsd:"psilocybin OR LSD OR lysergic",mdma:"MDMA OR midomafetamine",ketamine:"ketamine OR esketamine",cannabis:"cannabis OR cannabidiol OR tetrahydrocannabinol",kratom:"kratom OR mitragynine"};
   var GHEAD={est:"Established — you can rely on it",plaus:"Promising — encouraging, not proven",hyp:"Hypothesis — open questions",draft:"New — awaiting review"};
 
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function GL(s){ return window.glossify?window.glossify(s):esc(s); }
   function inTopic(k){ return D.filter(function(e){return (e.c||[]).indexOf(k)>=0;}); }
   function counts(list){ var o={est:0,plaus:0,hyp:0,draft:0}; list.forEach(function(e){ if(o[e.g]!=null)o[e.g]++; }); return o; }
   function countLine(c){ var parts=[]; if(c.est)parts.push(c.est+" Established"); if(c.plaus)parts.push(c.plaus+" Promising"); if(c.hyp)parts.push(c.hyp+" Hypothesis"); if(c.draft)parts.push(c.draft+" awaiting review"); return parts.join(" · ")||"No findings yet"; }
@@ -143,10 +187,10 @@
     var rev=e.status==="draft"?'Auto-added from PubMed'+(e.added?' '+esc(e.added):'')+' · not yet graded by the standards council.':'Curated Dec 2026 · independent clinician review pending.';
     return '<div class="entry '+e.g+'" data-doi="'+esc(e.doi)+'">'+
       '<div class="ehead"><span class="tag t-'+e.g+'" title="'+esc(GLOSS[e.g])+'">'+GLABEL[e.g]+'</span>'+
-      '<div class="ebody"><div class="body">'+esc(e.t)+'</div><div class="jr">'+esc(e.cite)+' · <a href="'+esc(e.doi)+'" target="_blank" rel="noopener" class="src">source</a> · <span class="why">'+(e.g==="draft"?"Details ▸":"Why this grade ▸")+'</span></div></div>'+
+      '<div class="ebody"><div class="body">'+GL(e.t)+'</div><div class="jr">'+esc(e.cite)+' · <a href="'+esc(e.doi)+'" target="_blank" rel="noopener" class="src">source</a> · <span class="why">'+(e.g==="draft"?"Details ▸":"Why this grade ▸")+'</span></div></div>'+
       '<button class="esave'+(isSaved(e.doi)?" on":"")+'">'+(isSaved(e.doi)?"★ Saved":"☆ Save")+'</button></div>'+
-      '<div class="detail"><div class="layer"><span class="lh">What this means for you</span><p>'+esc(e.p)+'</p></div>'+ask+
-      '<div class="layer"><span class="lh">The evidence &amp; why this grade</span><p><b>'+esc(e.design)+'.</b> '+esc(e.why)+'</p><p class="rev">'+rev+'</p></div></div>'+
+      '<div class="detail"><div class="layer"><span class="lh">What this means for you</span><p>'+GL(e.p)+'</p></div>'+ask+
+      '<div class="layer"><span class="lh">The evidence &amp; why this grade</span><p><b>'+esc(e.design)+'.</b> '+GL(e.why)+'</p><p class="rev">'+rev+'</p></div></div>'+
     '</div>';
   }
   function wire(root){
@@ -163,11 +207,83 @@
 
   function knownsHTML(k){
     var x=K[k]; if(!x||(!(x.know||[]).length&&!(x.unknown||[]).length)) return "";
-    function li(a){ return a.map(function(s){return '<li>'+esc(s)+'</li>';}).join(""); }
+    function li(a){ return a.map(function(s){return '<li>'+GL(s)+'</li>';}).join(""); }
     return '<div class="sec"><h2>What we know — and what we don’t</h2><div class="kw">'+
       '<div class="kcol know"><div class="kh">What we know</div><ul>'+li(x.know||[])+'</ul></div>'+
       '<div class="kcol unk"><div class="kh">What we don’t know yet</div><ul>'+li(x.unknown||[])+'</ul></div>'+
       '</div><p class="note">A plain summary of the findings below, not a graded finding itself. Open any finding for its source and grade.</p></div>';
+  }
+
+  // ---- "Studies you could join" ----
+  function slRead(){ try{return JSON.parse(LS.getItem("rs_shortlist")||"[]");}catch(e){return [];} }
+  function slSaved(id){ return slRead().some(function(x){return x.id===id;}); }
+  function slToggle(s){ var a=slRead(),i=a.map(function(x){return x.id;}).indexOf(s.id); if(i>=0)a.splice(i,1); else a.unshift(s); try{LS.setItem("rs_shortlist",JSON.stringify(a));}catch(e){} if(window.OWH&&OWH.toggleFollow){try{OWH.toggleFollow(s);}catch(x){}} }
+  function cap(s){ s=String(s||""); return s.charAt(0).toUpperCase()+s.slice(1); }
+  function normTrial(st){
+    var p=st.protocolSection||{}, id=p.identificationModule||{}, s=p.statusModule||{}, d=p.designModule||{}, c=p.conditionsModule||{}, sp=p.sponsorCollaboratorsModule||{}, cl=p.contactsLocationsModule||{}, el=p.eligibilityModule||{};
+    var locs=cl.locations||[], us=locs.filter(function(l){return l.country==="United States";});
+    var sponsor=(sp.leadSponsor||{}).name||"";
+    var blob=((id.briefTitle||"")+" "+(c.conditions||[]).join(" ")+" "+sponsor).toLowerCase();
+    var phase=(d.phases||[]).map(function(x){return x==="NA"?"":x.replace("EARLY_PHASE","Early phase ").replace("PHASE","Phase ");}).filter(Boolean).join(" / ");
+    return {id:id.nctId||"",title:id.briefTitle||"Untitled study",status:cap((s.overallStatus||"").replace(/_/g," ").toLowerCase()),phase:phase,
+      conds:c.conditions||[],sponsor:sponsor,us:us.length,first:(us[0]||locs[0]||null),nloc:locs.length,
+      vet:/veteran|military|\bva\b|service member|armed forces/.test(blob),ptsd:/ptsd|post-?traumatic/.test(blob),el:el};
+  }
+  function eligLine(el){ var a=[], lo=(el.minimumAge||"").replace(/\s*Years?/i,""), hi=(el.maximumAge||"").replace(/\s*Years?/i,""); if(lo||hi)a.push("Ages "+(lo||"any")+(hi?"–"+hi:"+")); if(el.sex==="FEMALE")a.push("Women"); else if(el.sex==="MALE")a.push("Men"); else if(el.sex==="ALL")a.push("All sexes"); return a.join(" · ")||"Eligibility on ClinicalTrials.gov"; }
+  function trialCard(t){
+    var loc=t.first?[t.first.city,t.first.state||t.first.country].filter(Boolean).join(", ")+(t.nloc>1?" + "+(t.nloc-1)+" more site"+(t.nloc>2?"s":""):""):"Locations not posted yet";
+    var tags=(t.vet?'<span class="tg vet">Veteran-focused</span>':(t.ptsd?'<span class="tg ptsd">PTSD</span>':''))+t.conds.slice(0,2).map(function(c){return '<span class="tg">'+esc(c)+'</span>';}).join("");
+    var on=slSaved(t.id);
+    return '<div class="trial" data-id="'+esc(t.id)+'"><div class="trow"><div><div class="tt">'+esc(t.title)+'</div>'+
+      '<div class="tm">'+esc(t.status)+(t.phase?' · '+esc(t.phase):'')+(t.sponsor?' · '+esc(t.sponsor):'')+'</div></div>'+
+      '<button class="esave tsave'+(on?' on':'')+'">'+(on?'★ Saved':'☆ Save')+'</button></div>'+
+      (tags?'<div class="ttags">'+tags+'</div>':'')+
+      '<div class="tl">'+esc(loc)+' · '+esc(eligLine(t.el))+'</div>'+
+      '<a href="https://clinicaltrials.gov/study/'+esc(t.id)+'" target="_blank" rel="noopener">Eligibility &amp; contacts on ClinicalTrials.gov ↗</a></div>';
+  }
+  function loadTrials(k){
+    var box=document.getElementById("trials"); if(!box)return;
+    var term=TRIAL_TERMS[k], name=T[k].name;
+    if(!term){ box.innerHTML='<h2>Studies you could join</h2><p class="overview">Studies are listed by medicine. <a href="hub-studies.html">Browse every recruiting study →</a></p>'; return; }
+    var all='https://clinicaltrials.gov/search?intr='+encodeURIComponent(term)+'&aggFilters=status:rec%20not';
+    box.innerHTML='<h2>Studies you could join</h2><p class="tmeta">Checking ClinicalTrials.gov for recruiting '+esc(name)+' studies…</p>';
+    var ctrl=("AbortController" in window)?new AbortController():null, to=setTimeout(function(){ if(ctrl)ctrl.abort(); },9000);
+    var url=API+"?query.intr="+encodeURIComponent(term)+"&filter.overallStatus="+encodeURIComponent(TSTAT)+"&fields="+encodeURIComponent(TFIELDS)+"&pageSize=50&format=json";
+    fetch(url,ctrl?{signal:ctrl.signal}:{}).then(function(r){ return r.ok?r.json():Promise.reject(r.status); }).then(function(j){
+      clearTimeout(to);
+      var list=(j.studies||[]).map(normTrial).filter(function(t){return t.id;});
+      list.sort(function(a,b){ return (b.vet-a.vet)||(b.ptsd-a.ptsd)||((b.us>0)-(a.us>0)); });
+      if(!list.length){ box.innerHTML='<h2>Studies you could join</h2><p class="overview">No recruiting '+esc(name)+' studies are listed right now. <a href="'+all+'" target="_blank" rel="noopener">Check ClinicalTrials.gov ↗</a></p>'; return; }
+      var top=list.slice(0,6);
+      box.innerHTML='<h2>Studies you could join</h2>'+
+        '<p class="tmeta"><span class="live"></span>'+list.length+' recruiting or soon-recruiting '+esc(name)+' '+(list.length===1?'study':'studies')+' worldwide, live from ClinicalTrials.gov'+(list.length>6?' — showing 6, veteran-focused and PTSD studies first':'')+'.</p>'+
+        top.map(trialCard).join("")+
+        '<p class="note">Listed ≠ endorsed. Each study team decides who is eligible, and these medicines are lawful only inside an authorized study. Saved studies also appear in your <a href="hub-directory.html">Directory shortlist</a>. <a href="'+all+'" target="_blank" rel="noopener">See all on ClinicalTrials.gov ↗</a></p>';
+      box.querySelectorAll(".trial").forEach(function(row){
+        var b=row.querySelector(".tsave"), t=top.filter(function(x){return x.id===row.dataset.id;})[0];
+        b.addEventListener("click",function(){ slToggle({id:t.id,title:t.title,url:"https://clinicaltrials.gov/study/"+t.id,cond:t.conds.join(", ")}); var on=slSaved(t.id); b.className="esave tsave"+(on?" on":""); b.textContent=on?"★ Saved":"☆ Save"; });
+      });
+    }).catch(function(){ clearTimeout(to); box.innerHTML='<h2>Studies you could join</h2><p class="overview">We couldn’t reach ClinicalTrials.gov just now. <a href="'+all+'" target="_blank" rel="noopener">Search it directly ↗</a></p>'; });
+  }
+
+  // ---- "Print for your appointment" — one clean page to hand a clinician ----
+  function buildPacket(k){
+    var t=T[k], x=K[k]||{}, list=inTopic(k), asks=[];
+    list.forEach(function(e){ if(e.ask&&asks.indexOf(e.ask)<0)asks.push(e.ask); });
+    var savedF=sRead().filter(function(s){ return list.some(function(e){return e.doi===s.id;}); });
+    var savedS=slRead();
+    var date=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+    function ul(a){ return '<ul>'+a.map(function(s){return '<li>'+esc(s)+'</li>';}).join("")+'</ul>'; }
+    var h='<div class="pk-org">The Readiness Standard · thereadinessstandard.org</div><h1>'+esc(t.name)+': notes for my appointment</h1><div class="pk-date">'+esc(date)+'</div>';
+    h+='<div class="pk-two">'+(t.legal?'<div><h3>Legal status (U.S.)</h3><p>'+esc(t.legal)+'</p></div>':'')+'<div><h3>'+(k==="prep"?"If you need help now":"Biggest safety point")+'</h3><p>'+esc(t.safety)+'</p></div></div>';
+    if((x.know||[]).length) h+='<h3>What the research shows</h3>'+ul(x.know);
+    if((x.unknown||[]).length) h+='<h3>What isn’t known yet</h3>'+ul(x.unknown);
+    if(asks.length) h+='<h2>Questions to ask</h2><ol class="pk-q">'+asks.map(function(a){return '<li><span class="box"></span>'+esc(a)+'<div class="ans"></div></li>';}).join("")+'</ol>';
+    h+='<h2>My current medications</h2><p class="pk-hint">Include methadone or buprenorphine, antidepressants, heart or blood-pressure medicines, and any supplements.</p><div class="lines"><div></div><div></div><div></div><div></div></div>';
+    if(savedS.length) h+='<h2>Studies I’ve saved</h2><ul>'+savedS.map(function(s){return '<li><b>'+esc(s.title)+'</b><br><span class="pk-src">'+esc(s.url)+'</span></li>';}).join("")+'</ul>';
+    if(savedF.length) h+='<h2>Research findings I’ve saved</h2><ul>'+savedF.map(function(s){return '<li>'+esc(s.title)+' <span class="pk-src">('+esc(s.cond)+')</span></li>';}).join("")+'</ul>';
+    h+='<div class="pk-foot">Educational information to discuss with a licensed clinician — not medical advice. Sources for every finding: thereadinessstandard.org/hub-topic.html?t='+k+'. In crisis: Veterans Crisis Line, dial 988 then press 1.</div>';
+    document.getElementById("packet").innerHTML=h;
   }
 
   function strip(active){
@@ -197,19 +313,22 @@
     var groups=GROUPS.map(function(g){ var items=list.filter(function(e){return e.g===g;}); if(!items.length)return ""; return '<div class="ghead"><h3>'+GHEAD[g]+'</h3><span class="gn">'+items.length+'</span></div>'+items.map(entryHTML).join(""); }).join("");
     var related=(t.related||[]).filter(function(r){return T[r];});
     var facts='<div class="facts">'+
-      (t.legal?'<div class="fact"><div class="fl">Legal status (U.S.)</div><p>'+esc(t.legal)+'</p></div>':'')+
-      '<div class="fact"><div class="fl">'+(k==="prep"?"If you need help now":"Biggest safety point")+'</div><p>'+esc(t.safety)+'</p></div>'+
+      (t.legal?'<div class="fact"><div class="fl">Legal status (U.S.)</div><p>'+GL(t.legal)+'</p></div>':'')+
+      '<div class="fact"><div class="fl">'+(k==="prep"?"If you need help now":"Biggest safety point")+'</div><p>'+GL(t.safety)+'</p></div>'+
       '<div class="fact"><div class="fl">Evidence on file</div><div class="bars">'+bars+'</div></div>'+
     '</div>';
     document.getElementById("app").innerHTML=
-      '<div class="hero"><div class="kick">'+esc(t.kind)+' · Topic hub</div><h1>'+esc(t.name)+'</h1><p class="short">'+esc(t.short)+'</p></div>'+
-      '<div class="sec"><p class="overview">'+esc(t.overview)+'</p>'+facts+'<p class="note">This overview is orientation, not a graded finding. The evidence below carries the grades — open any finding to see why it earned its grade.</p></div>'+
+      '<div class="hero"><div class="kick">'+esc(t.kind)+' · Topic hub</div><h1>'+esc(t.name)+'</h1><p class="short">'+esc(t.short)+'</p><button class="pbtn" data-print>Print a one-page summary for your appointment</button></div>'+
+      '<div class="sec"><p class="overview">'+GL(t.overview)+'</p>'+facts+'<p class="note">This overview is orientation, not a graded finding. The evidence below carries the grades — open any finding to see why it earned its grade.</p></div>'+
       knownsHTML(k)+
-      (asks.length?'<div class="sec"><h2>Questions to bring your clinician</h2><ul class="asks">'+asks.map(function(a){return '<li>'+esc(a)+'</li>';}).join("")+'</ul></div>':'')+
+      (asks.length?'<div class="sec"><h2>Questions to bring your clinician</h2><ul class="asks">'+asks.map(function(a){return '<li>'+GL(a)+'</li>';}).join("")+'</ul><button class="pbtn alt" data-print>Print these questions for your appointment</button></div>':'')+
+      '<div class="sec" id="trials"></div>'+
       '<div class="sec" id="findings"><h2>The evidence on '+esc(t.name)+'</h2>'+(groups||'<p>No findings yet.</p>')+'</div>'+
       (related.length?'<div class="sec"><h2>Related topics</h2><div class="rel">'+related.map(topicCard).join("")+'</div></div>':'')+
       '<div class="sec"><h2>Keep going</h2><div class="go"><a href="hub-studies.html">Find a study you can join</a><a href="hub-directory.html">Find care near you</a><a href="hub-standard.html">Read the standard</a><a href="hub-research.html">Search all research</a></div></div>';
     wire(document.getElementById("findings"));
+    loadTrials(k);
+    document.querySelectorAll("[data-print]").forEach(function(b){ b.addEventListener("click",function(){ buildPacket(k); try{ var im=JSON.parse(localStorage.getItem("rs_impact"))||{shared:0,printed:0}; im.printed=(im.printed||0)+1; localStorage.setItem("rs_impact",JSON.stringify(im)); }catch(e){} window.print(); }); });
   }
 
   var key=new URLSearchParams(location.search).get("t");

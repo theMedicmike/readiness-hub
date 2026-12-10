@@ -100,7 +100,7 @@
   .foot .l{color:#9fb6cd;margin-top:10px}
   @media(max-width:700px){.hero,.controls,.list,.submit,.foot,.method .mbody{padding-left:20px;padding-right:20px}.detail{padding-left:20px}}
 </style>
-<script src="owh-config.js"></script><script src="owh-app.js"></script><script src="research-data.js"></script>
+<script src="owh-config.js"></script><script src="owh-app.js"></script><script src="research-data.js"></script><script src="glossary.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -196,6 +196,7 @@
   function isSaved(doi){ return sRead().some(function(x){return x.id===doi;}); }
   function toggleSave(e){ var a=sRead(),i=a.map(function(x){return x.id;}).indexOf(e.doi); if(i>=0)a.splice(i,1); else a.unshift({id:e.doi,title:e.t,url:e.doi,cond:e.cite}); sWrite(a); if(window.OWH&&OWH.toggleFollow){try{OWH.toggleFollow({id:e.doi,title:e.t,url:e.doi,cond:e.cite});}catch(x){}} paint(); }
   function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function GL(s){ return window.glossify?window.glossify(s):esc(s); }
   function catLabel(k){ for(var i=0;i<CATS.length;i++)if(CATS[i][0]===k)return CATS[i][1]; return k; }
   function chips(){ var box=document.getElementById("cats"); CATS.forEach(function(c){ var b=document.createElement("button"); b.className="chip"+(c[0]==="all"?" on":""); b.textContent=c[1]; b.dataset.k=c[0]; b.addEventListener("click",function(){ sel.cat=c[0]; box.querySelectorAll(".chip").forEach(function(x){x.classList.toggle("on",x.dataset.k===c[0]);}); paint(); }); box.appendChild(b); }); }
   function matches(e){ if(!sel.grades[e.g])return false; if(sel.cat!=="all"&&e.c.indexOf(sel.cat)<0)return false; if(sel.q){var q=sel.q.toLowerCase(); if((e.t+" "+e.cite+" "+e.p+" "+e.design).toLowerCase().indexOf(q)<0)return false;} return true; }
@@ -213,15 +214,15 @@
       return '<div class="entry '+e.g+(expand?' open':'')+'" data-doi="'+esc(e.doi)+'">'+
         '<div class="ehead">'+
           '<span class="tag t-'+e.g+'" title="'+esc(GLOSS[e.g])+'">'+GLABEL[e.g]+'</span>'+
-          '<div class="ebody"><div class="body">'+e.t+'</div>'+
+          '<div class="ebody"><div class="body">'+GL(e.t)+'</div>'+
             '<div class="jr">'+esc(e.cite)+' · <a href="'+esc(e.doi)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">source</a> · <span class="why">Why this grade ▸</span></div>'+
           '</div>'+
           '<button class="esave'+(isSaved(e.doi)?" on":"")+'" data-doi="'+esc(e.doi)+'" onclick="event.stopPropagation()">'+(isSaved(e.doi)?"★ Saved":"☆ Save")+'</button>'+
         '</div>'+
         '<div class="detail">'+
-          '<div class="layer"><span class="lh">What this means for you</span><p>'+esc(e.p)+'</p></div>'+
+          '<div class="layer"><span class="lh">What this means for you</span><p>'+GL(e.p)+'</p></div>'+
           askLayer+
-          '<div class="layer"><span class="lh">The evidence &amp; why this grade</span><p><b>'+esc(e.design)+'.</b> '+esc(e.why)+'</p><p class="rev">'+(e.status==="draft"?'Auto-added from PubMed'+(e.added?' '+esc(e.added):'')+' · not yet graded by the standards council.':'Curated Dec 2026 · independent clinician review pending.')+'</p></div>'+
+          '<div class="layer"><span class="lh">The evidence &amp; why this grade</span><p><b>'+esc(e.design)+'.</b> '+GL(e.why)+'</p><p class="rev">'+(e.status==="draft"?'Auto-added from PubMed'+(e.added?' '+esc(e.added):'')+' · not yet graded by the standards council.':'Curated Dec 2026 · independent clinician review pending.')+'</p></div>'+
           '<div class="ecats">'+cats+'</div>'+
         '</div>'+
       '</div>';
