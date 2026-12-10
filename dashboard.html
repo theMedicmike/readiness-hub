@@ -54,6 +54,7 @@
   .foot{background:var(--navy);color:#cdddec;padding:22px 40px;font-size:12.5px;line-height:1.7}.foot b{color:#fff}
   @media(max-width:820px){.grid{grid-template-columns:1fr;padding:20px}.courses{grid-template-columns:1fr}.hero{padding:24px 20px}.foot{padding:20px}}
 </style><style data-navfix>nav{max-width:100%;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}</style>
+<script src="courses-data.js"></script>
 </head>
 <body><div class="wrap">
   <div class="topbar"><div class="topin">
@@ -115,6 +116,13 @@ OWH.ready.then(function(){
 
   var html = '<div class="card full"><span class="eyebrow">Your courses</span><h2>Two tracks, one journey</h2><div class="courses">'+ORDER.map(courseTile).join("")+'</div></div>';
   html += ORDER.map(checklist).join("");
+  (function(){ var D=window.COURSE_DATA; if(!D) return; var PM={}; try{ PM=JSON.parse(localStorage.getItem('owh_progress_v1')||'{}').modules||{}; }catch(e){}
+   var rows=D.order.medicines.concat(D.order.foundations).map(function(k){ var c=D.courses[k], n=c.lessons.length, m=PM['m-'+k]||{}, dn=0; for(var i=1;i<=n;i++){ var r=m[pad(i)]; if(r&&r.passed) dn++; }
+    return {k:k,c:c,n:n,dn:dn}; });
+   var started=rows.filter(function(r){return r.dn>0;});
+   var li=(started.length?started:rows.slice(0,4)).map(function(r){ return '<li><span class="mstat '+(r.dn===r.n?'done':'todo')+'">'+(r.dn===r.n?'✓':r.dn)+'</span><span class="mt"><a href="course.html?c='+r.k+'">'+esc(r.c.name)+'</a></span><span class="sc">'+(r.dn===r.n?'<a href="course.html?c='+r.k+'&cert=1">Certificate</a>':r.dn+' of '+r.n+' lessons')+'</span></li>'; }).join('');
+   html += '<div class="card full"><span class="eyebrow">Short courses</span><h2>'+(started.length?'Your short courses':'Start a short course')+'</h2><ul class="mlist">'+li+'</ul><div class="linkrow"><a class="qlink" href="hub-learn.html#short">See all 14 short courses</a></div></div>';
+  })();
   html += '<div class="card"><span class="eyebrow">Following</span><h2>Studies you\'re tracking</h2>'+fHtml+'</div>';
   html += '<div class="card"><span class="eyebrow">Recent</span><h2>Your activity</h2>'+aHtml+'</div>';
   html += '<div class="card full"><span class="eyebrow">Account</span><h2>'+esc(p.name)+'</h2><div class="acct">'+(p.email?esc(p.email)+' · ':'')+'Member since '+esc(since)+' · <b>saved on this device</b></div>'

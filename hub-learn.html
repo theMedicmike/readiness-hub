@@ -95,11 +95,16 @@
  .card2 h3{font-size:20px;margin:0 0 6px}.card2 p{font-size:14.5px;color:#3a4854;margin:0 0 14px}
  .grades{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px;font-size:13.5px}
  .grades span{border-radius:20px;padding:3px 11px;color:#fff;font-weight:700}
+ .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+ .sc{position:relative;display:block;border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px 20px;color:var(--ink);overflow:hidden}
+ .sc:hover{border-color:var(--gold);color:var(--ink)}.sc b{display:block;font-family:Georgia,serif;font-size:18px;color:var(--navy)}.sc span{display:block;font-size:13.5px;color:#4a5866;margin:4px 0 8px}.sc small{font-size:12.5px;color:var(--muted)}
+ .sc i{position:absolute;left:0;bottom:0;height:4px;background:var(--gold)}
  #sheet{display:none}
  @media(max-width:860px){.lx,.ls{padding:30px 22px}.resume{padding:14px 22px}.lx h1{font-size:32px}.pace,.two2{grid-template-columns:1fr}.tk-top{grid-template-columns:1fr}}
  @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
  @media print{body *{visibility:hidden}#sheet,#sheet *{visibility:visible}#sheet{display:block;position:absolute;left:0;top:0;width:100%;font:14px/1.5 Georgia,serif;color:#000}#sheet h1{font-size:22px}#sheet li{margin:4px 0}#sheet .ln{border-bottom:1px solid #999;height:22px;margin:4px 0}}
 </style>
+<script src="courses-data.js"></script>
 </head>
 <body><div class="wrap">
 <div class="topbar"><div class="topin">
@@ -125,6 +130,16 @@
   <div class="tracks" id="tracks"></div>
 </section>
 
+<section class="ls alt" id="short">
+  <h2>Short courses on each medicine</h2>
+  <p class="lead">Four to eight lessons each, about ten minutes apiece, with every fact sourced: how it works, what the studies really found, its dangers, what gets checked, and what to ask. Ibogaine first, because its danger is highest.</p>
+  <div class="sgrid" id="sgMed"></div>
+</section>
+<section class="ls" id="found">
+  <h2>Foundations</h2>
+  <p class="lead">How the standard works, how to read the research, what's different for veterans, and what to know before a retreat abroad.</p>
+  <div class="sgrid" id="sgFound"></div>
+</section>
 <section class="ls alt">
   <h2>A calm pace</h2>
   <p class="lead">No streaks, no pressure. One lesson a day is enough.</p>
@@ -183,5 +198,13 @@
   if(s.indexOf('<h2>')<0) s+='<p>No lessons finished yet on this device.</p>';
   s+='<h2>Questions this raised for me</h2>'+'<div class="ln"></div>'.repeat(8)+'<p>Next: fill in the Readiness Handoff packet at thereadinessstandard.org/hub-handoff.html. In crisis: dial 988, then press 1.</p>';
   document.getElementById("sheet").innerHTML=s; window.print(); };
+})();
+</script><script>
+(function(){ var D=window.COURSE_DATA; if(!D) return; var P={}; try{ P=JSON.parse(localStorage.getItem("owh_progress_v1")||"{}").modules||{}; }catch(e){}
+ function card(k){ var c=D.courses[k], n=c.lessons.length, m=P["m-"+k]||{}, d=0; for(var i=1;i<=n;i++){ var r=m[(i<10?"0":"")+i]; if(r&&r.passed) d++; }
+  var mins=c.lessons.reduce(function(a,l){return a+l.min;},0);
+  return '<a class="sc" href="course.html?c='+k+'"><b>'+c.name+'</b><span>'+c.blurb+'</span><small>'+n+' lesson'+(n>1?'s':'')+' · '+mins+' min'+(d?' · '+d+' of '+n+' done':'')+'</small><i style="width:'+Math.round(d/n*100)+'%"></i></a>'; }
+ document.getElementById("sgMed").innerHTML=D.order.medicines.map(card).join("");
+ document.getElementById("sgFound").innerHTML=D.order.foundations.map(card).join("");
 })();
 </script></body></html>
