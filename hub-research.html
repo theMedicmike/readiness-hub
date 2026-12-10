@@ -48,6 +48,9 @@
   .expandall{font-size:12.5px;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
   .expandall input{width:15px;height:15px;accent-color:var(--navy)}
   .countline{margin-top:12px;font-size:13px;color:var(--muted)}.countline b{color:var(--navy)}
+  .hublink:empty{display:none}
+  .hublink{margin-top:12px;font-size:13.5px;background:#fff;border:1px solid var(--gold-soft);border-radius:9px;padding:9px 13px}
+  .hublink a{font-weight:700}
   /* how-we-grade panel */
   .method{margin:0;border-bottom:1px solid var(--line);background:var(--cream)}
   .method .mbody{display:none;padding:20px 44px}
@@ -110,7 +113,7 @@
       <div class="kick">Operation Whole Health · Research Library</div>
       <h1>The science — graded, not hyped.</h1>
       <p>A curated library of the evidence behind preparation and each medicine. Every finding is tagged for how strong the evidence actually is, shows why it earned that grade, and links to its source.</p>
-      <div class="tie">This is the evidence the whole <a href="hub-standard.html">standard</a> is built on.</div>
+      <div class="tie">This is the evidence the whole <a href="hub-standard.html">standard</a> is built on. &nbsp;·&nbsp; <a href="hub-topic.html">Browse by topic →</a></div>
     </div>
 
     <div class="controls">
@@ -123,6 +126,7 @@
         <span class="gchip" data-g="draft"><span class="gd draft"></span>Awaiting review</span>
         <button class="howlink" id="howBtn">How we grade ▸</button>
       </div>
+      <div class="hublink" id="hubLink"></div>
       <div class="countline"><span id="count"></span> &nbsp;·&nbsp; <label class="expandall"><input type="checkbox" id="expandAll"> Show the detail on every finding</label></div>
     </div>
 
@@ -197,6 +201,8 @@
   function matches(e){ if(!sel.grades[e.g])return false; if(sel.cat!=="all"&&e.c.indexOf(sel.cat)<0)return false; if(sel.q){var q=sel.q.toLowerCase(); if((e.t+" "+e.cite+" "+e.p+" "+e.design).toLowerCase().indexOf(q)<0)return false;} return true; }
   function paint(){
     var list=document.getElementById("list"), F=D.filter(matches), expand=document.getElementById("expandAll").checked;
+    var TOP=window.RESEARCH_TOPICS||{}, hl=document.getElementById("hubLink");
+    hl.innerHTML=(sel.cat!=="all"&&TOP[sel.cat])?'Want the whole picture? <a href="hub-topic.html?t='+sel.cat+'">Open the '+esc(TOP[sel.cat].name)+' hub →</a> overview, legal status, safety, and questions to ask.':'';
     var nEst=D.filter(function(e){return e.g==="est";}).length, nPl=D.filter(function(e){return e.g==="plaus";}).length, nHy=D.filter(function(e){return e.g==="hyp";}).length;
     var nDr=D.filter(function(e){return e.g==="draft";}).length;
     document.getElementById("count").innerHTML="Showing <b>"+F.length+"</b> of "+D.length+" findings &nbsp;·&nbsp; "+nEst+" Established · "+nPl+" Promising · "+nHy+" Hypothesis"+(nDr?" · "+nDr+" awaiting review":"");

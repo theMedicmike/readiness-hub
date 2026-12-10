@@ -49,3 +49,113 @@ window.RESEARCH_DATA = [
   {g:"draft",c:["ketamine"],status:"draft",added:"2026-12-09",t:"Six ketamine infusions over two weeks reduced chronic PTSD symptoms more than an active placebo (67% vs 20% responders); among responders, benefit typically lasted about a month (n=30).",cite:"Feder et al., American Journal of Psychiatry, 2021",doi:"https://doi.org/10.1176/appi.ajp.2020.20050596",p:"Repeated ketamine infusions helped PTSD symptoms for most people in a small trial, but the benefit usually wore off within about a month.",design:"Randomized controlled trial (active placebo) · 30 participants",why:"Not yet graded by the council. A well-controlled but small trial with a short-lasting effect.",ask:"If ketamine helps, what's the plan when the effect wears off?"},
   {g:"draft",c:["ibogaine"],status:"draft",added:"2026-12-09",t:"Researchers engineered tabernanthalog, a non-hallucinogenic ibogaine analogue designed to avoid its toxicity; in rodents it promoted neural plasticity, reduced alcohol- and heroin-seeking, and had antidepressant-like effects.",cite:"Cameron et al., Nature, 2021",doi:"https://doi.org/10.1038/s41586-020-3008-z",p:"Scientists designed a version of ibogaine meant to avoid its hallucinations and toxicity. It looked promising in animals — it has not been tested in people.",design:"Preclinical study · animals only",why:"Not yet graded by the council. Lab and animal work only — no human evidence yet.",ask:""}
 ];
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Topic hubs (hub-topic.html?t=KEY). Overview text is orientation, not a graded
+   finding — keep it conservative and factual; the graded findings above carry
+   the evidence. Keys match the finding category keys (c:[...]).
+   ───────────────────────────────────────────────────────────────────────── */
+window.RESEARCH_TOPICS = {
+  ibogaine:{name:"Ibogaine",kind:"Medicine",
+    short:"A plant-derived psychedelic studied for opioid addiction and, more recently, veterans with brain injury.",
+    overview:"Ibogaine comes from the root bark of the West African iboga shrub. It has drawn attention for opioid withdrawal and addiction, and a 2024 study in Special Operations veterans with TBI reported encouraging results. It is also the most medically risky medicine in this library.",
+    legal:"Schedule I in the U.S. — lawful only inside authorized studies, such as Texas's state-funded trials.",
+    safety:"Its biggest danger is to the heart's rhythm (QT prolongation). A heart check comes first — and no one should stop methadone or buprenorphine to try it.",
+    related:["prep","terrain"]},
+  psilsd:{name:"Psilocybin & LSD",kind:"Medicine",
+    short:"Classic psychedelics studied for hard-to-treat depression and alcohol use.",
+    overview:"Psilocybin (the active compound in “magic mushrooms”) and LSD are classic psychedelics. Psilocybin has the most clinical research behind it — trials in treatment-resistant depression and alcohol use disorder — with benefits that can be real but sometimes short-lived.",
+    legal:"Federally Schedule I. Psilocybin is offered through state-licensed programs in Oregon and Colorado; elsewhere, only inside studies.",
+    safety:"Medical risk is often low, but they raise blood pressure and heart rate and can bring on difficult psychological experiences.",
+    related:["mdma","cannabis"]},
+  mdma:{name:"MDMA",kind:"Medicine",
+    short:"Studied alongside structured therapy for PTSD in two large phase 3 trials.",
+    overview:"MDMA tends to lower fear and increase feelings of connection. Paired with structured therapy, it has been tested for PTSD in two phase 3 trials that reported larger improvements than the same therapy with a placebo.",
+    legal:"Schedule I and not FDA-approved — available only inside authorized research.",
+    safety:"It raises blood pressure and heart rate, so heart health matters before any treatment.",
+    related:["psilsd","prep"]},
+  ketamine:{name:"Ketamine",kind:"Medicine",
+    short:"A legal anesthetic used for depression — and being studied for PTSD.",
+    overview:"Ketamine is an anesthetic that, at lower doses, can ease depression quickly. A nasal form (esketamine) is FDA-approved for treatment-resistant depression; repeated infusions for PTSD are still being studied, and the benefit can fade within weeks.",
+    legal:"Legal by prescription across the U.S. — the one medicine here a clinician can prescribe today.",
+    safety:"Repeated use can damage the bladder, and it can be misused. Treatment needs a plan for when the effect wears off.",
+    related:["prep","mdma"]},
+  cannabis:{name:"Cannabis",kind:"Medicine",
+    short:"Not a therapy focus here — included because of what it does to psychosis risk.",
+    overview:"Cannabis isn't one of the psychedelic-assisted therapies on this site, but many veterans use it, and it matters for readiness: heavier use is linked to a higher risk of psychosis.",
+    legal:"Legal status varies by state; federal status has been in flux.",
+    safety:"The more and the stronger the use, the higher the psychosis risk — tell your care team what you use.",
+    related:["psilsd","prep"]},
+  kratom:{name:"Kratom",kind:"Medicine",
+    short:"An unregulated plant product with real dependence and liver risks.",
+    overview:"Kratom is sold as a supplement and used by some for pain or opioid withdrawal. It is not FDA-approved, and it carries real risks of dependence, withdrawal, and liver injury.",
+    legal:"Not FDA-approved; legal status varies by state.",
+    safety:"Tell your care team if you use it — it can interact with treatment and has caused serious toxicity.",
+    related:["prep","ibogaine"]},
+  terrain:{name:"Brain terrain",kind:"Focus",
+    short:"How blast, toxic exposures and inflammation shape the brain a treatment lands on.",
+    overview:"“Terrain” is the condition of the brain and body before any treatment. Blast exposure, toxic metals and chemicals, and inflammation can all change it. Most of this is imaging and mechanism research — it helps explain why two veterans can respond very differently.",
+    legal:"",
+    safety:"Much of this is still being studied — read the grade on each finding before drawing conclusions.",
+    related:["prep","ibogaine"]},
+  prep:{name:"Safety of preparation",kind:"Focus",
+    short:"What to check — and what not to do — before any treatment.",
+    overview:"Preparation is where a lot of avoidable harm happens. The evidence points to a few rules: test before you treat, don't “detox” what isn't overloaded, and never stop a proven medication on your own to make room for an unproven one.",
+    legal:"",
+    safety:"In crisis? Veterans Crisis Line — dial 988, then press 1.",
+    related:["ibogaine","terrain"]}
+};
+
+/* ─────────────────────────────────────────────────────────────────────────
+   "What we know — and what we don't" per topic hub. Orientation, written
+   conservatively: every "know" line restates a finding already in the library
+   (or a basic regulatory fact); every "don't know" line names a gap the
+   findings themselves point to. Update these when grades change.
+   ───────────────────────────────────────────────────────────────────────── */
+window.RESEARCH_TOPIC_KNOWNS = {
+  ibogaine:{
+    know:["It can disrupt the heart's rhythm (QT prolongation), and deaths have occurred.",
+          "How fast people clear it depends partly on their genes (CYP2D6); slow metabolizers get about double the exposure.",
+          "Stopping methadone or buprenorphine on your own to try it can raise the risk of overdose."],
+    unknown:["Whether it reliably helps opioid addiction — the human studies so far are small and have no comparison group.",
+             "Whether the encouraging veteran TBI results hold up in a controlled trial.",
+             "Whether safeguards like magnesium and heart monitoring make it safe enough for wider use."]},
+  psilsd:{
+    know:["Psilocybin and LSD raise blood pressure and heart rate.",
+          "In controlled trials, psilocybin has reduced depression and heavy drinking for some people.",
+          "Serious physical harm is uncommon, but lasting visual changes (HPPD) and very difficult experiences can happen."],
+    unknown:["How long the benefits last — in the largest depression trial, the effect faded by 12 weeks.",
+             "Who is most likely to be helped, and who is more likely to be harmed.",
+             "How psilocybin compares head-to-head with standard depression treatments."]},
+  mdma:{
+    know:["Two large phase 3 trials reported that MDMA plus therapy reduced PTSD symptoms more than the same therapy with a placebo.",
+          "It raises blood pressure and heart rate."],
+    unknown:["How long the benefits last, and how it compares with the best existing PTSD therapies.",
+             "How well the trial results carry over outside tightly run research settings."]},
+  ketamine:{
+    know:["It can ease depression quickly, and a nasal form (esketamine) is FDA-approved for treatment-resistant depression.",
+          "Repeated use can damage the bladder.",
+          "In a small trial, repeated infusions helped chronic PTSD, but the benefit usually faded within about a month."],
+    unknown:["The best way to keep the benefit going after a first course of treatment.",
+             "The long-term effects of repeated use for PTSD."]},
+  cannabis:{
+    know:["Heavier use is linked to a higher risk of psychosis, and the risk rises with the amount used."],
+    unknown:["Whether it helps or hurts recovery around psychedelic-assisted therapy — there's little direct research.",
+             "How safely it mixes with the other medicines on this site."]},
+  kratom:{
+    know:["It can cause dependence, withdrawal, liver injury and serious toxicity.",
+          "It isn't FDA-approved, and products aren't regulated, so what's in them can vary."],
+    unknown:["Whether it is ever safe to use around psychedelic treatment.",
+             "How it interacts with the medicines on this site."]},
+  terrain:{
+    know:["Blast exposure can change blood flow in the brain even without a diagnosed TBI.",
+          "In veterans with TBI, lower brain blood flow lines up with more damage to the brain's wiring.",
+          "Toxic metals and other toxicants can get into the brain and drive inflammation."],
+    unknown:["Whether improving this “terrain” before treatment leads to better results — it's being studied, not proven.",
+             "How much inflammation and low BDNF actually hold back recovery in people, rather than in the lab."]},
+  prep:{
+    know:["Blood metal tests don't show what's in the brain, and “detoxing” people who aren't overloaded has caused lasting harm.",
+          "Stopping a proven medicine like methadone or buprenorphine on your own can raise the risk of overdose.",
+          "A heart check — an ECG with a corrected QT reading — matters before any medicine that affects heart rhythm."],
+    unknown:["Which preparation steps actually improve treatment results — most prep advice hasn't been tested in trials."]}
+};
