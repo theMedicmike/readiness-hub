@@ -1,0 +1,50 @@
+/* Shared full-width shell for inner pages: matches the redesigned home page.
+   Loaded after each page's own styles, so it only overrides layout, header, hero, type and links. */
+:root{--grid:1200px;--gut:max(24px,calc((100vw - var(--grid)) / 2));--ink-navy:#0f2740;--gold-ink:#8a5d10}
+::selection{background:#e9d6b0;color:#16314f}
+body{background:#faf8f2}
+.wrap{max-width:none !important;box-shadow:none !important;background:#faf8f2 !important}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #c1873d;outline-offset:3px;border-radius:4px}
+
+/* crisis strip + top bar, same as home */
+.crisis-strip{margin:0;background:#16314f;color:#e9d6b0;font-size:14px;text-align:center;padding:6px var(--gut);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.crisis-strip a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.topin{max-width:none !important;padding:10px var(--gut) !important}
+.topin img{height:46px}
+nav a{font-size:15px}
+
+/* page hero: full width, the trail photo behind navy */
+.hero,.lx{position:relative;padding:88px var(--gut) 64px !important;background:linear-gradient(90deg,rgba(9,26,44,.96) 0%,rgba(9,26,44,.86) 45%,rgba(9,26,44,.55) 100%),#0d243b url(hero-path.jpg) 70% 40%/cover no-repeat !important;border-bottom:0 !important}
+.hero h1,.lx h1{font-size:clamp(36px,4.6vw,64px) !important;line-height:1.04;letter-spacing:-.015em;max-width:18ch;color:#fff}
+.hero p,.lx p{font-size:clamp(17px,1.4vw,20px);max-width:62ch}
+.hero .kick,.lx .kick{display:none}
+
+/* sections: full-width bands, content on the shared grid */
+.sec,.ls{padding-left:var(--gut) !important;padding-right:var(--gut) !important;padding-top:64px !important;padding-bottom:64px !important}
+.sec h2,.ls h2{font-size:clamp(28px,3vw,40px) !important;line-height:1.12;letter-spacing:-.01em}
+.sec p,.ls p,.sec li,.ls li{font-size:17px}
+.sec p,.ls p{max-width:72ch}
+
+/* body links read as links */
+.sec p a,.ls p a,.sec li a,.ls li a{color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px}
+
+.ai-note{position:absolute;right:14px;bottom:10px;font-size:12px;color:rgba(255,255,255,.75);font-family:system-ui,sans-serif}
+@media(max-width:860px){
+  .crisis-strip{font-size:13px}
+  .topin{padding:8px 16px !important}
+  .topin img{height:38px}
+  .hero,.lx{padding:52px 20px 40px !important}
+  .sec,.ls{padding:44px 20px !important}
+}
+@media print{.crisis-strip,.ai-note{display:none !important}.hero,.lx{background:#16314f !important;padding:24px !important}}
+/* pages with their own header names */
+.ah,.ph,.cx{padding-left:var(--gut) !important;padding-right:var(--gut) !important;border-bottom:0 !important}
+.ph,.cx{position:relative;padding-top:80px !important;padding-bottom:56px !important;background:linear-gradient(90deg,rgba(9,26,44,.96) 0%,rgba(9,26,44,.86) 45%,rgba(9,26,44,.55) 100%),#0d243b url(hero-path.jpg) 70% 40%/cover no-repeat !important;color:#eaf1f8}
+.ph h1,.cx h1,.ah h1{font-size:clamp(34px,4.4vw,60px) !important;line-height:1.05;color:#fff}
+@media(max-width:860px){.ah,.ph,.cx{padding:48px 20px 36px !important}}
+@media(max-width:860px){
+  .topin{flex-wrap:nowrap !important;gap:12px !important}
+  nav{flex-wrap:nowrap !important;overflow-x:auto !important;width:auto !important;scrollbar-width:none;gap:14px !important}
+  nav a{white-space:nowrap;font-size:14px}
+  nav a.btn{padding:6px 12px !important}
+}

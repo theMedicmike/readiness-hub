@@ -127,6 +127,7 @@
 @media print{.rh-top,.topbar,.toc,.wpbtn,.foot,nav{display:none!important}.ph{background:none;color:#000;border:0;padding:0}.ph h1,.ph p,.ph .meta,.ph .crumb{color:#000}
  .wpwrap{display:block;padding:0}.wp .as{break-inside:auto}.wp h2{break-after:avoid}.g{border:1px solid #000;color:#000;background:none!important}.gl{border:0}a{color:#000}}
 </style>
+<link rel="stylesheet" href="hub-shell.css">
 </head>
 <body><div class="wrap">
 <div class="topbar"><div class="topin">
@@ -560,5 +561,6 @@
 <div class="foot"><p><b>Operation Whole Health</b> — Patriot-founded 501(c)(3). White paper v0.2.</p><p>Educational/organizational only; not medical advice, and not an endorsement of any substance. Substances referenced carry serious risks and vary in legality by jurisdiction; all clinical decisions belong to treating clinicians. In crisis? Veterans Crisis Line: dial <b>988</b>, then press <b>1</b>.</p></div>
 </div>
 <script>(function(){var t=document.getElementById("toc"),h="";[].forEach.call(document.querySelectorAll(".wp section[id] > h2"),function(x){h+='<a href="#'+x.parentNode.id+'">'+x.textContent+"</a>";});t.innerHTML="<h3>Contents</h3>"+h;if(!window.glossify)return;var seen={};[].forEach.call(document.querySelectorAll(".wp section:not(#references) p, .wp section:not(#references) li"),function(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode.closest("a,.g,.gl")?2:1;}}),ns=[],n;while((n=w.nextNode()))ns.push(n);ns.forEach(function(n){var out=window.glossify(n.nodeValue,seen);if(out.indexOf("class=\"gl\"")<0)return;var s=document.createElement("span");s.innerHTML=out;n.parentNode.replaceChild(s,n);});});})();</script>
+<script src="hub-shell.js"></script>
 </body>
 </html>
