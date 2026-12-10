@@ -55,6 +55,14 @@ code{background:#f3efe6;padding:1px 6px;border-radius:4px;font-size:14px}
 .bar{height:8px;background:#eee7d8;border-radius:99px;overflow:hidden;margin-top:4px}
 .bar i{display:block;height:100%;background:var(--gold)}
 .note{font-size:14px;color:var(--muted);margin-top:10px}
+h2.band{font:600 22px Georgia,serif;color:var(--navy);margin:30px 0 6px;padding-top:14px;border-top:2px solid var(--gold-soft)}
+h2.band:first-child{margin-top:0;border-top:0;padding-top:0}
+.chart .cols{display:flex;align-items:flex-end;gap:3px;height:140px;border-bottom:1px solid var(--line)}
+.chart .col{flex:1;height:100%;display:flex;align-items:flex-end}
+.chart .col i{display:block;width:100%;background:var(--navy);border-radius:3px 3px 0 0}
+.chart .col i.z{background:var(--line)}
+.chart .col:hover i{background:var(--gold)}
+.chart .axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -69,7 +77,7 @@ code{background:#f3efe6;padding:1px 6px;border-radius:4px;font-size:14px}
   <p class="sub" id="today"></p>
   <div class="tabs" role="tablist">
     <button role="tab" id="t-content" aria-controls="p-content" aria-selected="true">Content desk</button>
-    <button role="tab" id="t-people" aria-controls="p-people" aria-selected="false">People &amp; activity</button>
+    <button role="tab" id="t-people" aria-controls="p-people" aria-selected="false">Learning &amp; growth</button>
   </div>
 
   <div id="p-content" role="tabpanel" aria-labelledby="t-content">
@@ -137,16 +145,48 @@ code{background:#f3efe6;padding:1px 6px;border-radius:4px;font-size:14px}
     </div>
     <div id="people-err" class="empty" hidden></div>
     <div id="people-on" hidden>
+      <h2 class="band">Learning</h2>
+      <p class="sub" style="margin-top:0">Everyone who opens a course, signed in or not, counted by an anonymous browser id. Started 10 December 2026, so earlier visits are not here.</p>
+      <div class="glance" id="lglance"></div>
+      <section class="card">
+        <h2>People learning each day</h2>
+        <p class="why">Different browsers that opened a lesson, last 30 days.</p>
+        <div class="chart" id="lchart"></div>
+      </section>
+      <section class="card">
+        <h2>Courses</h2>
+        <p class="why">How many people started each course, how many finished it, and their average quiz score. Pick a course to see where people stop.</p>
+        <table><thead><tr><th>Course</th><th>Started</th><th>Finished</th><th>Finish rate</th><th>Avg score</th><th>Quizzes taken</th></tr></thead><tbody id="lcourses"></tbody></table>
+      </section>
+      <div class="two">
+        <section class="card">
+          <h2>Where people stop</h2>
+          <p class="why" id="lfunnel-why">Pick a course above.</p>
+          <table><tbody id="lfunnel"></tbody></table>
+        </section>
+        <section class="card">
+          <h2>Most-missed questions</h2>
+          <p class="why">Questions people get wrong most often. A high count can mean the lesson needs clearer wording.</p>
+          <table><tbody id="lmissed"></tbody></table>
+        </section>
+      </div>
+
+      <h2 class="band">Growth</h2>
       <div class="glance" id="pglance"></div>
+      <section class="card">
+        <h2>New accounts each day</h2>
+        <p class="why">Last 30 days.</p>
+        <div class="chart" id="gchart"></div>
+      </section>
       <div class="two">
-        <section class="card"><h2>Sign-ups by week</h2><p class="why">Last 12 weeks.</p><table><tbody id="pweeks"></tbody></table></section>
-        <section class="card"><h2>Lessons passed by course</h2><p class="why">Courses that sync to accounts.</p><table><tbody id="pcourses"></tbody></table></section>
+        <section class="card"><h2>Most-saved studies</h2><p class="why">From signed-in accounts.</p><table><tbody id="pstudies"></tbody></table></section>
+        <section class="card"><h2>Account activity, last 7 days</h2><table><tbody id="pact"></tbody></table></section>
       </div>
-      <div class="two">
-        <section class="card"><h2>Most-saved studies</h2><table><tbody id="pstudies"></tbody></table></section>
-        <section class="card"><h2>Activity, last 7 days</h2><table><tbody id="pact"></tbody></table></section>
-      </div>
-      <p class="note">The 14 short courses keep progress on each visitor's device only; they are not counted here yet.</p>
+      <section class="card">
+        <h2>Visitors and where they come from</h2>
+        <p class="why">Page views, top pages, referring sites and countries come from Vercel Web Analytics, which counts visits without cookies or personal data. It is not switched on yet.</p>
+        <p style="margin:0"><a href="https://vercel.com/dashboard" target="_blank" rel="noopener">Open Vercel</a> to see it once it is on.</p>
+      </section>
     </div>
   </div>
 </main>
@@ -252,9 +292,10 @@ code{background:#f3efe6;padding:1px 6px;border-radius:4px;font-size:14px}
       var sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true}});
       sb.auth.getSession().then(function(r){
         if(!(r.data&&r.data.session)){show("people-signin");return;}
-        return sb.rpc("admin_summary").then(function(res){
-          if(res.error){var e=document.getElementById("people-err");e.textContent=/not an admin/i.test(res.error.message)?"This account is not on the admin list.":"Could not load totals: "+res.error.message;show("people-err");return;}
-          renderPeople(res.data||{});show("people-on");
+        return Promise.all([sb.rpc("admin_summary"),sb.rpc("admin_growth"),sb.rpc("admin_learning")]).then(function(res){
+          var bad=res.filter(function(x){return x.error;})[0];
+          if(bad){var e=document.getElementById("people-err");e.textContent=/not an admin/i.test(bad.error.message)?"This account is not on the admin list.":"Could not load totals: "+bad.error.message;show("people-err");return;}
+          renderPeople(res[0].data||{},res[1].data||{});renderLearning(res[2].data||{});show("people-on");
         });
       });
     };
@@ -268,12 +309,50 @@ code{background:#f3efe6;padding:1px 6px;border-radius:4px;font-size:14px}
       return "<tr><td>"+lab+"<div class=\"bar\"><i style=\"width:"+Math.round(100*(x[countKey]||0)/max)+"%\"></i></div></td><td style=\"text-align:right\">"+(x[countKey]||0)+"</td></tr>";
     }).join("") : "<tr><td>None yet.</td></tr>";
   }
-  function renderPeople(d){
+  /* 30-day column chart; days with no rows show as zero */
+  function chart(el,rows,key,unit){
+    var map={}; (rows||[]).forEach(function(r){map[String(r.day).slice(0,10)]=r[key]||0;});
+    var out=[],max=0; for(var i=29;i>=0;i--){var d=new Date(TODAY.getTime()-i*864e5), k=d.toISOString().slice(0,10), v=map[k]||0; max=Math.max(max,v); out.push({d:d,v:v});}
+    var total=out.reduce(function(a,x){return a+x.v;},0);
+    document.getElementById(el).innerHTML = "<div class=\"cols\" role=\"img\" aria-label=\""+total+" "+unit+" in the last 30 days\">"+out.map(function(x){
+      var h=max?Math.max(3,Math.round(100*x.v/max)):3;
+      return "<div class=\"col\" title=\""+x.d.toLocaleDateString("en-US",{month:"short",day:"numeric"})+": "+x.v+"\"><i style=\"height:"+h+"%\""+(x.v?"":" class=\"z\"")+"></i></div>";
+    }).join("")+"</div><div class=\"axis\"><span>"+out[0].d.toLocaleDateString("en-US",{month:"short",day:"numeric"})+"</span><span>"+(max?"Peak "+max+" a day":"No data yet")+"</span><span>Today</span></div>";
+  }
+  var CNAME=function(k){return (C[k]&&C[k].name)||k;};
+  function renderLearning(d){
+    document.getElementById("lglance").innerHTML =
+      tile(d.learners_30d||0,"people learning, last 30 days") + tile(d.learners_all||0,"people learning, all time") +
+      tile(d.quizzes_30d||0,"quizzes taken, last 30 days") + tile(d.completions||0,"courses finished");
+    chart("lchart",d.by_day,"learners","people learning");
+    var courses=d.courses||[], lessons=d.lessons||[];
+    document.getElementById("lcourses").innerHTML = courses.length ? courses.map(function(c){
+      var rate=c.started?Math.round(100*c.completed/c.started)+"%":"–";
+      return "<tr><td><a href=\"#\" data-c=\""+esc(c.course)+"\">"+esc(CNAME(c.course))+"</a></td><td>"+c.started+"</td><td>"+c.completed+"</td><td>"+rate+"</td><td>"+(c.avg_score==null?"–":c.avg_score+"%")+"</td><td>"+c.quizzes+"</td></tr>";
+    }).join("") : "<tr><td colspan=\"6\">No one has opened a course since tracking started. Rows appear here as people learn.</td></tr>";
+    function funnel(ck){
+      var n=((C[ck]||{}).lessons||[]).length, rows=[];
+      for(var i=1;i<=n;i++){var r=lessons.filter(function(x){return x.course===ck&&x.lesson===i;})[0]||{reached:0,passed:0}; rows.push({label:"Lesson "+i+": "+(((C[ck].lessons[i-1]||{}).t)||""),reached:r.reached,passed:r.passed});}
+      document.getElementById("lfunnel-why").textContent=CNAME(ck)+": how many people opened each lesson, and how many passed its quiz.";
+      var max=rows.reduce(function(a,x){return Math.max(a,x.reached);},0)||1;
+      document.getElementById("lfunnel").innerHTML=rows.map(function(x){
+        return "<tr><td>"+esc(x.label)+"<div class=\"bar\"><i style=\"width:"+Math.round(100*x.reached/max)+"%\"></i></div></td><td style=\"text-align:right;white-space:nowrap\">"+x.reached+" opened<br><span class=\"note\">"+x.passed+" passed</span></td></tr>";
+      }).join("");
+    }
+    document.getElementById("lcourses").addEventListener("click",function(e){var a=e.target.closest("a[data-c]"); if(!a) return; e.preventDefault(); funnel(a.getAttribute("data-c"));});
+    if(courses.length) funnel(courses[0].course);
+    var missed=d.missed||[];
+    document.getElementById("lmissed").innerHTML = missed.length ? missed.map(function(m){
+      var L=((C[m.course]||{}).lessons||[])[m.lesson-1]||{}, q=(L.q||[])[m.q-1];
+      return "<tr><td><b>"+esc(CNAME(m.course))+", lesson "+m.lesson+"</b><br>"+esc(q?q[0]:"Question "+m.q)+"</td><td style=\"text-align:right\">"+m.misses+"</td></tr>";
+    }).join("") : "<tr><td>No quizzes taken yet.</td></tr>";
+  }
+  function renderPeople(d,g){
+    g=g||{};
     document.getElementById("pglance").innerHTML =
-      tile(d.accounts||0,"accounts") + tile(d.signups_7d||0,"new in the last 7 days") + tile(d.signups_30d||0,"new in the last 30 days") +
-      tile(d.learners||0,"accounts that started a course") + tile(d.saved_studies||0,"studies saved");
-    document.getElementById("pweeks").innerHTML = rowsBar(d.weeks||[],"week","count");
-    document.getElementById("pcourses").innerHTML = rowsBar(d.courses||[],"course","passed");
+      tile(d.accounts||0,"accounts") + tile(d.signups_7d||0,"new in the last 7 days") + tile(g.active_7d||0,"signed in, last 7 days") +
+      tile(g.active_30d||0,"signed in, last 30 days") + tile(g.returning||0,"came back after their first day") + tile(d.saved_studies||0,"studies saved");
+    chart("gchart",g.by_day,"signups","new accounts");
     document.getElementById("pstudies").innerHTML = rowsBar(d.top_studies||[],"title","count",function(x,lab){return "<a href=\"https://clinicaltrials.gov/study/"+encodeURIComponent(x.nct_id)+"\" target=\"_blank\" rel=\"noopener\">"+(lab||esc(x.nct_id))+"</a>";});
     document.getElementById("pact").innerHTML = rowsBar(d.activity_7d||[],"type","count");
   }

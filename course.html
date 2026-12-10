@@ -144,6 +144,10 @@
  function pad(i){ return (i<10?"0":"")+i; }
  function prog(){ try{ return JSON.parse(localStorage.getItem("owh_progress_v1")||"{}"); }catch(e){ return {}; } }
  function done(i){ var p=prog(); return !!(p.modules&&p.modules["m-"+ck]&&p.modules["m-"+ck][pad(i)]&&p.modules["m-"+ck][pad(i)].passed); }
+ function anonId(){ try{ var k="rs_anon_id", v=localStorage.getItem(k); if(!v){ v=(crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(c){var r=Math.random()*16|0;return (c==="x"?r:(r&3|8)).toString(16);})); localStorage.setItem(k,v); } return v; }catch(e){ return null; } }
+ function track(ev,lesson,extra){ try{ var C=window.OWH_CONFIG||{}; if(!C.supabaseUrl||!C.supabaseAnonKey) return; var id=anonId(); if(!id) return; var si=false; for(var j=0;j<localStorage.length;j++){ if(/^sb-.*-auth-token$/.test(localStorage.key(j))) si=true; }
+  var row={anon_id:id,course:ck,lesson:lesson,event:ev,signed_in:si}; if(extra){ for(var x in extra) row[x]=extra[x]; }
+  fetch(C.supabaseUrl+"/rest/v1/lesson_events",{method:"POST",keepalive:true,headers:{"apikey":C.supabaseAnonKey,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(row)}).catch(function(){}); }catch(e){} }
  function mark(i,pct,ok){ var p=prog(); p.modules=p.modules||{}; var m=p.modules["m-"+ck]=p.modules["m-"+ck]||{}; var r=m[pad(i)]||{attempts:0,best:0,passed:false}; r.attempts++; r.best=Math.max(r.best,pct); r.lastScore=pct; r.passed=r.passed||ok; r.ts=Date.now(); m[pad(i)]=r; p.followed=p.followed||[]; p.activity=p.activity||[]; try{ localStorage.setItem("owh_progress_v1",JSON.stringify(p)); }catch(e){} }
  if(!c){ cx.innerHTML='<div class="crumb"><a href="hub-learn.html">Learn</a></div><h1>Course not found</h1>'; lb.innerHTML='<p>That course doesn\'t exist. <a href="hub-learn.html">See all courses</a>.</p>'; return; }
  document.title=c.name+" — Readiness Hub";
@@ -184,12 +188,12 @@
  var nx=ln<n?'<a class="lbtn" href="course.html?c='+ck+'&l='+(ln+1)+'">Next lesson</a>':'<a class="lbtn" href="hub-learn.html">Back to all courses</a>';
  var pv=ln>1?'<a class="lbtn alt" href="course.html?c='+ck+'&l='+(ln-1)+'">Previous</a>':'<a class="lbtn alt" href="course.html?c='+ck+'">Course overview</a>';
  h+='<div class="nav2">'+pv+nx+'</div>'+draft;
- lb.innerHTML=h;
+ lb.innerHTML=h; track("view",ln);
  document.getElementById("qz").addEventListener("submit",function(e){ e.preventDefault(); var right=0;
   L.q.forEach(function(q,i){ var b=this.querySelector('.qq[data-i="'+i+'"]'), s=this.querySelector('input[name="q'+i+'"]:checked'), ok=s&&+s.value===q[2]; if(ok) right++;
    b.className="qq "+(ok?"ok":"no"); var ex=b.querySelector(".ex"); ex.hidden=false; ex.innerHTML='<b>'+(ok?'Correct.':'Answer: '+esc(q[1][q[2]])+'.')+'</b> '+esc(q[3]); },this);
-  var pct=Math.round(right/L.q.length*100), pass=pct>=66; mark(ln,pct,pass);
-  var fin=true; for(var y=1;y<=n;y++) if(!done(y)) fin=false; if(pass&&fin&&!this.querySelector(".certl")){ var cl=document.createElement("a"); cl.className="lbtn certl"; cl.href="course.html?c="+ck+"&cert=1"; cl.textContent="Course complete: get your certificate"; cl.style.marginLeft="10px"; this.appendChild(cl); }
+  var pct=Math.round(right/L.q.length*100), pass=pct>=66; mark(ln,pct,pass); var wrong=[]; L.q.forEach(function(q,i){ var s=this.querySelector('input[name="q'+i+'"]:checked'); if(!(s&&+s.value===q[2])) wrong.push(i+1); },this); track("quiz",ln,{score:pct,passed:pass,wrong:wrong});
+  var fin=true; for(var y=1;y<=n;y++) if(!done(y)) fin=false; if(pass&&fin&&!this.querySelector(".certl")){ track("complete",ln); var cl=document.createElement("a"); cl.className="lbtn certl"; cl.href="course.html?c="+ck+"&cert=1"; cl.textContent="Course complete: get your certificate"; cl.style.marginLeft="10px"; this.appendChild(cl); }
   document.getElementById("sc").textContent=pass?"You got "+right+" of "+L.q.length+". Lesson complete.":"You got "+right+" of "+L.q.length+". Read the answers and try again.";
  });
 })();
