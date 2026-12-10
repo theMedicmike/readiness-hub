@@ -1,0 +1,767 @@
+{
+ "ibogaine-1": {
+  "hash": "f19fa418",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ibogaine-1.mp3",
+  "bytes": 1340160,
+  "recorded": "2026-12-10"
+ },
+ "ibogaine-2": {
+  "hash": "d2bed114",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ibogaine-2.mp3",
+  "bytes": 1543872,
+  "recorded": "2026-12-10"
+ },
+ "ibogaine-3": {
+  "hash": "e043a4",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ibogaine-3.mp3",
+  "bytes": 1601568,
+  "recorded": "2026-12-10"
+ },
+ "ibogaine-4": {
+  "hash": "3bb6d50a",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ibogaine-4.mp3",
+  "bytes": 1738080,
+  "recorded": "2026-12-10"
+ },
+ "ibogaine-5": {
+  "hash": "49e6a38d",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ibogaine-5.mp3",
+  "bytes": 1774080,
+  "recorded": "2026-12-10"
+ },
+ "ibogaine-6": {
+  "hash": "cccd7bd7",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ibogaine-6.mp3",
+  "bytes": 1546560,
+  "recorded": "2026-12-10"
+ },
+ "ibogaine-7": {
+  "hash": "cb382c52",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ibogaine-7.mp3",
+  "bytes": 1568064,
+  "recorded": "2026-12-10"
+ },
+ "ibogaine-8": {
+  "hash": "157f4229",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ibogaine-8.mp3",
+  "bytes": 1579200,
+  "recorded": "2026-12-10"
+ },
+ "mdma-1": {
+  "hash": "e6207e4d",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "mdma-1.mp3",
+  "bytes": 1503072,
+  "recorded": "2026-12-10"
+ },
+ "mdma-2": {
+  "hash": "60c815bf",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "mdma-2.mp3",
+  "bytes": 1413504,
+  "recorded": "2026-12-10"
+ },
+ "mdma-3": {
+  "hash": "9ec5c6f5",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "mdma-3.mp3",
+  "bytes": 1316736,
+  "recorded": "2026-12-10"
+ },
+ "mdma-4": {
+  "hash": "4dad0ba",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "mdma-4.mp3",
+  "bytes": 1654944,
+  "recorded": "2026-12-10"
+ },
+ "mdma-5": {
+  "hash": "596e0e0",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "mdma-5.mp3",
+  "bytes": 1430112,
+  "recorded": "2026-12-10"
+ },
+ "mdma-6": {
+  "hash": "329a882",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "mdma-6.mp3",
+  "bytes": 1616064,
+  "recorded": "2026-12-10"
+ },
+ "mdma-7": {
+  "hash": "16f8581d",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "mdma-7.mp3",
+  "bytes": 1544736,
+  "recorded": "2026-12-10"
+ },
+ "psilocybin-1": {
+  "hash": "a4cbde5b",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "psilocybin-1.mp3",
+  "bytes": 1441344,
+  "recorded": "2026-12-10"
+ },
+ "psilocybin-2": {
+  "hash": "7ff00d60",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "psilocybin-2.mp3",
+  "bytes": 1425024,
+  "recorded": "2026-12-10"
+ },
+ "psilocybin-3": {
+  "hash": "5fa20434",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "psilocybin-3.mp3",
+  "bytes": 1552416,
+  "recorded": "2026-12-10"
+ },
+ "psilocybin-4": {
+  "hash": "a501c889",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "psilocybin-4.mp3",
+  "bytes": 1419456,
+  "recorded": "2026-12-10"
+ },
+ "psilocybin-5": {
+  "hash": "5ae3f41e",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "psilocybin-5.mp3",
+  "bytes": 1467456,
+  "recorded": "2026-12-10"
+ },
+ "psilocybin-6": {
+  "hash": "296eb6ed",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "psilocybin-6.mp3",
+  "bytes": 1411776,
+  "recorded": "2026-12-10"
+ },
+ "psilocybin-7": {
+  "hash": "3ad8439a",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "psilocybin-7.mp3",
+  "bytes": 1420416,
+  "recorded": "2026-12-10"
+ },
+ "ketamine-1": {
+  "hash": "ccf9156f",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ketamine-1.mp3",
+  "bytes": 1368864,
+  "recorded": "2026-12-10"
+ },
+ "ketamine-2": {
+  "hash": "f3ed5a4b",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ketamine-2.mp3",
+  "bytes": 1387776,
+  "recorded": "2026-12-10"
+ },
+ "ketamine-3": {
+  "hash": "4e0d3a3c",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ketamine-3.mp3",
+  "bytes": 1420320,
+  "recorded": "2026-12-10"
+ },
+ "ketamine-4": {
+  "hash": "84750560",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ketamine-4.mp3",
+  "bytes": 1416768,
+  "recorded": "2026-12-10"
+ },
+ "ketamine-5": {
+  "hash": "e2a86de",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ketamine-5.mp3",
+  "bytes": 1341696,
+  "recorded": "2026-12-10"
+ },
+ "ketamine-6": {
+  "hash": "6ca94c2f",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ketamine-6.mp3",
+  "bytes": 1529856,
+  "recorded": "2026-12-10"
+ },
+ "lsd-1": {
+  "hash": "2e1cd0b9",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "lsd-1.mp3",
+  "bytes": 1499616,
+  "recorded": "2026-12-10"
+ },
+ "lsd-2": {
+  "hash": "b49b645d",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "lsd-2.mp3",
+  "bytes": 1634688,
+  "recorded": "2026-12-10"
+ },
+ "lsd-3": {
+  "hash": "d2b3a93c",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "lsd-3.mp3",
+  "bytes": 1640736,
+  "recorded": "2026-12-10"
+ },
+ "lsd-4": {
+  "hash": "63dd31ee",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "lsd-4.mp3",
+  "bytes": 1771200,
+  "recorded": "2026-12-10"
+ },
+ "lsd-5": {
+  "hash": "94abd942",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "lsd-5.mp3",
+  "bytes": 1641216,
+  "recorded": "2026-12-10"
+ },
+ "ayahuasca-1": {
+  "hash": "b23954e8",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ayahuasca-1.mp3",
+  "bytes": 1445184,
+  "recorded": "2026-12-10"
+ },
+ "ayahuasca-2": {
+  "hash": "f7063fc",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ayahuasca-2.mp3",
+  "bytes": 1398624,
+  "recorded": "2026-12-10"
+ },
+ "ayahuasca-3": {
+  "hash": "d90f699e",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ayahuasca-3.mp3",
+  "bytes": 1490208,
+  "recorded": "2026-12-10"
+ },
+ "ayahuasca-4": {
+  "hash": "97f1b55a",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ayahuasca-4.mp3",
+  "bytes": 1518432,
+  "recorded": "2026-12-10"
+ },
+ "ayahuasca-5": {
+  "hash": "ea48e85b",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "ayahuasca-5.mp3",
+  "bytes": 1475424,
+  "recorded": "2026-12-10"
+ },
+ "fivemeo-1": {
+  "hash": "8fd08d3c",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "fivemeo-1.mp3",
+  "bytes": 1504320,
+  "recorded": "2026-12-10"
+ },
+ "fivemeo-2": {
+  "hash": "e83005cc",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "fivemeo-2.mp3",
+  "bytes": 1724256,
+  "recorded": "2026-12-10"
+ },
+ "fivemeo-3": {
+  "hash": "a9c59d9b",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "fivemeo-3.mp3",
+  "bytes": 1776000,
+  "recorded": "2026-12-10"
+ },
+ "fivemeo-4": {
+  "hash": "3c76ffdd",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "fivemeo-4.mp3",
+  "bytes": 1619424,
+  "recorded": "2026-12-10"
+ },
+ "mescaline-1": {
+  "hash": "fd153ee3",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "mescaline-1.mp3",
+  "bytes": 1375200,
+  "recorded": "2026-12-10"
+ },
+ "mescaline-2": {
+  "hash": "8201952d",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "mescaline-2.mp3",
+  "bytes": 1584864,
+  "recorded": "2026-12-10"
+ },
+ "mescaline-3": {
+  "hash": "a1476c0b",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "mescaline-3.mp3",
+  "bytes": 1782912,
+  "recorded": "2026-12-10"
+ },
+ "mescaline-4": {
+  "hash": "ea999882",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "mescaline-4.mp3",
+  "bytes": 1736352,
+  "recorded": "2026-12-10"
+ },
+ "cannabis-1": {
+  "hash": "91b6c687",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "cannabis-1.mp3",
+  "bytes": 1482240,
+  "recorded": "2026-12-10"
+ },
+ "cannabis-2": {
+  "hash": "4ebba7fd",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "cannabis-2.mp3",
+  "bytes": 1408032,
+  "recorded": "2026-12-10"
+ },
+ "cannabis-3": {
+  "hash": "e3679bff",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "cannabis-3.mp3",
+  "bytes": 1473504,
+  "recorded": "2026-12-10"
+ },
+ "cannabis-4": {
+  "hash": "1187d1da",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "cannabis-4.mp3",
+  "bytes": 1212384,
+  "recorded": "2026-12-10"
+ },
+ "cannabis-5": {
+  "hash": "6d1010fe",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "cannabis-5.mp3",
+  "bytes": 1228992,
+  "recorded": "2026-12-10"
+ },
+ "kratom-1": {
+  "hash": "5122a5be",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "kratom-1.mp3",
+  "bytes": 1302528,
+  "recorded": "2026-12-10"
+ },
+ "kratom-2": {
+  "hash": "baa733ba",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "kratom-2.mp3",
+  "bytes": 1276608,
+  "recorded": "2026-12-10"
+ },
+ "kratom-3": {
+  "hash": "1dd1cd15",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "kratom-3.mp3",
+  "bytes": 1520352,
+  "recorded": "2026-12-10"
+ },
+ "kratom-4": {
+  "hash": "afb529b6",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "kratom-4.mp3",
+  "bytes": 1319424,
+  "recorded": "2026-12-10"
+ },
+ "kratom-5": {
+  "hash": "9ef4d922",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "kratom-5.mp3",
+  "bytes": 1443648,
+  "recorded": "2026-12-10"
+ },
+ "standard-1": {
+  "hash": "36951c69",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "standard-1.mp3",
+  "bytes": 1651392,
+  "recorded": "2026-12-10"
+ },
+ "standard-2": {
+  "hash": "ddacf4c3",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "standard-2.mp3",
+  "bytes": 1682976,
+  "recorded": "2026-12-10"
+ },
+ "standard-3": {
+  "hash": "7ff0f123",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "standard-3.mp3",
+  "bytes": 1393344,
+  "recorded": "2026-12-10"
+ },
+ "standard-4": {
+  "hash": "f3dc38bd",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "standard-4.mp3",
+  "bytes": 1514112,
+  "recorded": "2026-12-10"
+ },
+ "standard-5": {
+  "hash": "831e2ae8",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "standard-5.mp3",
+  "bytes": 1412832,
+  "recorded": "2026-12-10"
+ },
+ "research-1": {
+  "hash": "54a9ca06",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "research-1.mp3",
+  "bytes": 1693248,
+  "recorded": "2026-12-10"
+ },
+ "research-2": {
+  "hash": "f4b409de",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "research-2.mp3",
+  "bytes": 1654944,
+  "recorded": "2026-12-10"
+ },
+ "research-3": {
+  "hash": "543185ee",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "research-3.mp3",
+  "bytes": 1523904,
+  "recorded": "2026-12-10"
+ },
+ "research-4": {
+  "hash": "5067e7f6",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "research-4.mp3",
+  "bytes": 1586592,
+  "recorded": "2026-12-10"
+ },
+ "research-5": {
+  "hash": "bdd769d7",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "research-5.mp3",
+  "bytes": 1518336,
+  "recorded": "2026-12-10"
+ },
+ "veterans-1": {
+  "hash": "baf05bde",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "veterans-1.mp3",
+  "bytes": 1734048,
+  "recorded": "2026-12-10"
+ },
+ "veterans-2": {
+  "hash": "4823aa94",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "veterans-2.mp3",
+  "bytes": 1532544,
+  "recorded": "2026-12-10"
+ },
+ "veterans-3": {
+  "hash": "ec0dac4c",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "veterans-3.mp3",
+  "bytes": 1516032,
+  "recorded": "2026-12-10"
+ },
+ "veterans-4": {
+  "hash": "292374d9",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "veterans-4.mp3",
+  "bytes": 1564320,
+  "recorded": "2026-12-10"
+ },
+ "veterans-5": {
+  "hash": "72298eca",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "veterans-5.mp3",
+  "bytes": 1708128,
+  "recorded": "2026-12-10"
+ },
+ "abroad-1": {
+  "hash": "64732d02",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "abroad-1.mp3",
+  "bytes": 1670112,
+  "recorded": "2026-12-10"
+ },
+ "abroad-2": {
+  "hash": "b0a4a3f5",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "abroad-2.mp3",
+  "bytes": 1555968,
+  "recorded": "2026-12-10"
+ },
+ "abroad-3": {
+  "hash": "7c5b454f",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "abroad-3.mp3",
+  "bytes": 1429536,
+  "recorded": "2026-12-10"
+ },
+ "abroad-4": {
+  "hash": "5ba99fd7",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "abroad-4.mp3",
+  "bytes": 1454688,
+  "recorded": "2026-12-10"
+ },
+ "page-course-caregiver-01": {
+  "hash": "3fa82895",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-caregiver-01.mp3",
+  "bytes": 1508160,
+  "minutes": 6,
+  "recorded": "2026-12-10"
+ },
+ "page-course-caregiver-02": {
+  "hash": "a5c6def9",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-caregiver-02.mp3",
+  "bytes": 1972992,
+  "minutes": 8,
+  "recorded": "2026-12-10"
+ },
+ "page-course-caregiver-03": {
+  "hash": "eb73e878",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-caregiver-03.mp3",
+  "bytes": 1901664,
+  "minutes": 8,
+  "recorded": "2026-12-10"
+ },
+ "page-course-caregiver-04": {
+  "hash": "b65a60ec",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-caregiver-04.mp3",
+  "bytes": 1461120,
+  "minutes": 6,
+  "recorded": "2026-12-10"
+ },
+ "page-course-caregiver-05": {
+  "hash": "cfcb3c1a",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-caregiver-05.mp3",
+  "bytes": 1677024,
+  "minutes": 7,
+  "recorded": "2026-12-10"
+ },
+ "page-course-caregiver-06": {
+  "hash": "5d3760d1",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-caregiver-06.mp3",
+  "bytes": 1911264,
+  "minutes": 8,
+  "recorded": "2026-12-10"
+ },
+ "page-course-caregiver-07": {
+  "hash": "e7a8b4ce",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-caregiver-07.mp3",
+  "bytes": 1664352,
+  "minutes": 7,
+  "recorded": "2026-12-10"
+ },
+ "page-course-caregiver-08": {
+  "hash": "7877d6e7",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-caregiver-08.mp3",
+  "bytes": 1884384,
+  "minutes": 8,
+  "recorded": "2026-12-10"
+ },
+ "page-course-patient-01": {
+  "hash": "500f050e",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-patient-01.mp3",
+  "bytes": 1756416,
+  "minutes": 7,
+  "recorded": "2026-12-10"
+ },
+ "page-course-patient-02": {
+  "hash": "f3851b61",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-patient-02.mp3",
+  "bytes": 2120832,
+  "minutes": 9,
+  "recorded": "2026-12-10"
+ },
+ "page-course-patient-03": {
+  "hash": "65eb4449",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-patient-03.mp3",
+  "bytes": 2389344,
+  "minutes": 10,
+  "recorded": "2026-12-10"
+ },
+ "page-course-patient-04": {
+  "hash": "814238f7",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-patient-04.mp3",
+  "bytes": 2601120,
+  "minutes": 11,
+  "recorded": "2026-12-10"
+ },
+ "page-course-patient-05": {
+  "hash": "a3a9d728",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-patient-05.mp3",
+  "bytes": 2466624,
+  "minutes": 10,
+  "recorded": "2026-12-10"
+ },
+ "page-course-patient-06": {
+  "hash": "b523b7c",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-patient-06.mp3",
+  "bytes": 1979712,
+  "minutes": 8,
+  "recorded": "2026-12-10"
+ },
+ "page-course-patient-07": {
+  "hash": "a6fe0e4",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-patient-07.mp3",
+  "bytes": 2356608,
+  "minutes": 10,
+  "recorded": "2026-12-10"
+ },
+ "page-course-patient-08": {
+  "hash": "63706874",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-patient-08.mp3",
+  "bytes": 1753440,
+  "minutes": 7,
+  "recorded": "2026-12-10"
+ },
+ "page-course-patient-09": {
+  "hash": "9f6809d2",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-patient-09.mp3",
+  "bytes": 1822272,
+  "minutes": 8,
+  "recorded": "2026-12-10"
+ },
+ "page-course-patient-10": {
+  "hash": "3f40fd92",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-patient-10.mp3",
+  "bytes": 1695840,
+  "minutes": 7,
+  "recorded": "2026-12-10"
+ },
+ "page-course-patient-11": {
+  "hash": "1f1c5eac",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-patient-11.mp3",
+  "bytes": 2219520,
+  "minutes": 9,
+  "recorded": "2026-12-10"
+ },
+ "page-course-patient-12": {
+  "hash": "d12adc13",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-patient-12.mp3",
+  "bytes": 1913184,
+  "minutes": 8,
+  "recorded": "2026-12-10"
+ },
+ "page-course-provider-01": {
+  "hash": "f28e27d9",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-provider-01.mp3",
+  "bytes": 3143616,
+  "minutes": 13,
+  "recorded": "2026-12-10"
+ },
+ "page-course-provider-02": {
+  "hash": "a8decb2a",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-provider-02.mp3",
+  "bytes": 3590784,
+  "minutes": 15,
+  "recorded": "2026-12-10"
+ },
+ "page-course-provider-03": {
+  "hash": "71152c62",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-provider-03.mp3",
+  "bytes": 4314336,
+  "minutes": 18,
+  "recorded": "2026-12-10"
+ },
+ "page-course-provider-04": {
+  "hash": "1bde8dd5",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-provider-04.mp3",
+  "bytes": 3633600,
+  "minutes": 15,
+  "recorded": "2026-12-10"
+ },
+ "page-course-provider-05": {
+  "hash": "bb57ba35",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-provider-05.mp3",
+  "bytes": 3909312,
+  "minutes": 16,
+  "recorded": "2026-12-10"
+ },
+ "page-course-provider-06": {
+  "hash": "86577298",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-provider-06.mp3",
+  "bytes": 3624288,
+  "minutes": 15,
+  "recorded": "2026-12-10"
+ },
+ "page-course-provider-07": {
+  "hash": "8d7b295f",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-provider-07.mp3",
+  "bytes": 3169248,
+  "minutes": 13,
+  "recorded": "2026-12-10"
+ },
+ "page-course-provider-08": {
+  "hash": "c7bbafa1",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-course-provider-08.mp3",
+  "bytes": 3408000,
+  "minutes": 14,
+  "recorded": "2026-12-10"
+ },
+ "page-hub-standard": {
+  "hash": "87875126",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-hub-standard.mp3",
+  "bytes": 5629824,
+  "minutes": 23,
+  "recorded": "2026-12-10"
+ },
+ "page-hub-white-paper": {
+  "hash": "50f9d41d",
+  "voice": "en-US-Chirp3-HD-Iapetus",
+  "file": "page-hub-white-paper.mp3",
+  "bytes": 14440800,
+  "minutes": 60,
+  "recorded": "2026-12-10"
+ }
+}

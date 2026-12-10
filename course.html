@@ -102,7 +102,8 @@
  .qq{margin:0 0 16px}.qq p{font-weight:700;margin:0 0 6px;font-size:15.5px}.qq label{display:block;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:15px}.qq label:hover{background:#f6f3ea}
  .qq.ok{border-left:3px solid var(--est);padding-left:10px}.qq.no{border-left:3px solid #b54a3a;padding-left:10px}.qq .ex{font-size:14px;color:#3a4854;margin:6px 0 0}
  .nav2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 0}
- .draft{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:28px}
+ .listen{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:#16314f;color:#fff;border-radius:12px;padding:14px 18px;margin:0 0 26px}.listen b{font-size:16px}.listen audio{flex:1 1 280px;min-width:240px;height:40px}.listen span{flex-basis:100%;font-size:13px;color:#cfe0ef}@media print{.listen{display:none}}
+.draft{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:28px}
  ol.ov{list-style:none;margin:0;padding:0;counter-reset:o}ol.ov li{counter-increment:o;border-top:1px solid var(--line)}ol.ov a{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:13px 0;color:var(--ink)}
  ol.ov a:before{content:counter(o);width:24px;height:24px;border-radius:50%;background:#f1ece0;color:var(--navy);font:800 11.5px/24px system-ui,sans-serif;text-align:center}ol.ov li.done a:before{content:"\2713";background:var(--est);color:#fff}ol.ov span{font-size:12.5px;color:var(--muted)}
  .cert{border:3px double var(--gold);border-radius:6px;background:#fffdf7;padding:40px 36px;text-align:center;margin:10px 0 18px}
@@ -191,7 +192,7 @@
  var nx=ln<n?'<a class="lbtn" href="course.html?c='+ck+'&l='+(ln+1)+'">Next lesson</a>':'<a class="lbtn" href="hub-learn.html">Back to all courses</a>';
  var pv=ln>1?'<a class="lbtn alt" href="course.html?c='+ck+'&l='+(ln-1)+'">Previous</a>':'<a class="lbtn alt" href="course.html?c='+ck+'">Course overview</a>';
  h+='<div class="nav2">'+pv+nx+'</div>'+draft;
- lb.innerHTML=h; track("view",ln);
+ lb.innerHTML=h; track("view",ln); listen(ck,ln,L);
  document.getElementById("qz").addEventListener("submit",function(e){ e.preventDefault(); var right=0;
   L.q.forEach(function(q,i){ var b=this.querySelector('.qq[data-i="'+i+'"]'), s=this.querySelector('input[name="q'+i+'"]:checked'), ok=s&&+s.value===q[2]; if(ok) right++;
    b.className="qq "+(ok?"ok":"no"); var ex=b.querySelector(".ex"); ex.hidden=false; ex.innerHTML='<b>'+(ok?'Correct.':'Answer: '+esc(q[1][q[2]])+'.')+'</b> '+esc(q[3]); },this);
@@ -200,5 +201,16 @@
   document.getElementById("sc").textContent=pass?"You got "+right+" of "+L.q.length+". Lesson complete.":"You got "+right+" of "+L.q.length+". Read the answers and try again.";
  });
 })();
+
+/* Read-aloud: shows only when the recording matches this exact lesson text (same hash as tools/narrate-hub.cjs). */
+function audioBase(){ return window.HUB_AUDIO_BASE || "audio/"; }
+function fnv(s){var x=0x811c9dc5;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,0x01000193)>>>0;}return x.toString(16);}
+function listen(ck,ln,L){var id=ck+"-"+ln, want=fnv(JSON.stringify([L.t,L.p,L.know,L.ask]));
+ fetch(audioBase()+"manifest.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():{};}).then(function(m){var e=m[id]; if(!e||e.hash!==want) return;
+  var box=document.createElement("div"); box.className="listen";
+  box.innerHTML="<b>Listen to this lesson</b><audio controls preload=\"none\" src=\""+audioBase()+e.file+"\"></audio><span>Read aloud by a computer voice. The text on this page is the same.</span>";
+  var first=document.getElementById("lb").firstElementChild; document.getElementById("lb").insertBefore(box, first);
+  var au=box.querySelector("audio"); au.addEventListener("play",function(){ try{track("listen",ln);}catch(e){} },{once:true}); if(window.hubSpeed) hubSpeed(au);
+ }).catch(function(){});}
 </script><script src="hub-shell.js"></script>
 </body></html>
